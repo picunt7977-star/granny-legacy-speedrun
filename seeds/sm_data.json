@@ -1,0 +1,3692 @@
+{
+ "SeedSystemManager_Normal": {
+  "items": [
+   {
+    "go": "Main_CuttingPliers / 2",
+    "itemName": "Pliers",
+    "cat": 2,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_MasterKey / 1",
+    "itemName": "MasterKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.31,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Hammer / 2",
+    "itemName": "Hammer",
+    "cat": 2,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_PadlockKey / 1",
+    "itemName": "PDKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.14,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SafeKey / 3",
+    "itemName": "SafeKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.43,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_WeaponKey / 3",
+    "itemName": "WPKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.71,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Battery / 1",
+    "itemName": "Battery",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_WinchHandle / 3",
+    "itemName": "Winch",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Watermelon / 3",
+    "itemName": "Melon",
+    "cat": 3,
+    "contained": [
+     "SparkPlug",
+     "PlayKey",
+     "PDKey",
+     "MasterKey",
+     "RustyKey",
+     "CarKey",
+     "Remote",
+     "WPKey",
+     "RedCog",
+     "OrangeCog",
+     "CabinetKey"
+    ],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_PlayHouseKey / 3",
+    "itemName": "PlayKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_RedCogwheel(1) / 3",
+    "itemName": "RedCog",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_OrangeCogwheel(2) / 3",
+    "itemName": "OrangeCog",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_ShotgunBarrel(3)",
+    "itemName": "Shotgun_Barrel",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_ShotgunButtstock(2)",
+    "itemName": "Shotgun_Buttstock",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_ShotgunTrigger(1)",
+    "itemName": "Shotgun_Trigger",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_CarKey / 2",
+    "itemName": "CarKey",
+    "cat": 2,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.27,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SparkPlug / 1",
+    "itemName": "SparkPlug",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Gasoline / 1",
+    "itemName": "Gas",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_EnginePart / 1",
+    "itemName": "Engine",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_CarBattery / 1",
+    "itemName": "CarBattery",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Wrench / 1",
+    "itemName": "Wrench",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Book / 3",
+    "itemName": "Book",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SpiderMeat / 3",
+    "itemName": "Meat",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SpecialKey / 3",
+    "itemName": "SPKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_RemoteControl / 3",
+    "itemName": "Remote",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_BirdSeedBox / 3",
+    "itemName": "BirdSeed",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_WheelCrank / 3",
+    "itemName": "WheelCrank",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_ChainCutter / 2",
+    "itemName": "ChainCutter",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_WoodenStick / 1",
+    "itemName": "WoodenStick",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_RustyPadlockKey / 1",
+    "itemName": "RustyKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_PadlockCode / 1",
+    "itemName": "Code",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   }
+  ],
+  "puzzles": [
+   {
+    "name": "ScrewHoleCellar",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_ScrewHoleCellar",
+    "pos": [
+     0.4,
+     8.68,
+     -18.34
+    ],
+    "allowed": [
+     "MasterKey",
+     "PDKey",
+     "SafeKey",
+     "RustyKey",
+     "PlayKey",
+     "OrangeCog",
+     "RedCog",
+     "CarKey",
+     "SparkPlug",
+     "Remote"
+    ],
+    "exclude": [],
+    "prio": 2,
+    "required": [
+     "WPKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "ScrewHoleSpiderCellar",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_ScrewHoleSpiderCellar",
+    "pos": [
+     29.63,
+     3.06,
+     -23.47
+    ],
+    "allowed": [
+     "MasterKey",
+     "PDKey",
+     "SafeKey",
+     "RustyKey",
+     "PlayKey",
+     "OrangeCog",
+     "RedCog",
+     "CarKey",
+     "SparkPlug",
+     "Remote"
+    ],
+    "exclude": [],
+    "prio": 4,
+    "required": [
+     "WPKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "ToyLock",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_PlayHouse",
+    "pos": [
+     6.89,
+     13.49,
+     -22.06
+    ],
+    "allowed": [
+     "MasterKey",
+     "PDKey",
+     "SparkPlug",
+     "RustyKey",
+     "CarKey",
+     "Remote",
+     "SafeKey"
+    ],
+    "exclude": [],
+    "prio": 1,
+    "required": [
+     "RedCog",
+     "OrangeCog",
+     "PlayKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "Melon",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Melon",
+    "pos": [
+     23.13,
+     13.43,
+     -18.92
+    ],
+    "allowed": [
+     "SparkPlug",
+     "PlayKey",
+     "PDKey",
+     "MasterKey",
+     "RustyKey",
+     "CarKey",
+     "Remote",
+     "WPKey",
+     "RedCog",
+     "OrangeCog"
+    ],
+    "exclude": [],
+    "prio": 3,
+    "required": [],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "AtticSpiderLocker",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_AtticSpider",
+    "pos": [
+     5.71,
+     35.91,
+     9.32
+    ],
+    "allowed": [],
+    "exclude": [
+     "Pliers",
+     "Hammer",
+     "RedCog",
+     "OrangeCog",
+     "Shotgun_Buttstock",
+     "Shotgun_Trigger",
+     "Shotgun_Barrel",
+     "WPKey",
+     "SPKey",
+     "Meat"
+    ],
+    "prio": 16,
+    "required": [
+     "Meat",
+     "SPKey"
+    ],
+    "forbidden": [
+     [
+      "SafeKey",
+      "SPKey",
+      [
+       "Safe"
+      ]
+     ],
+     [
+      "Remote",
+      "SPKey",
+      [
+       "RemoteRoom"
+      ]
+     ],
+     [
+      "BirdSeed",
+      "SPKey",
+      [
+       "BirdCage"
+      ]
+     ],
+     [
+      "Winch",
+      "SPKey",
+      [
+       "Well"
+      ]
+     ],
+     [
+      "CarKey",
+      "SPKey",
+      [
+       "Car"
+      ]
+     ],
+     [
+      "WheelCrank",
+      "SPKey",
+      [
+       "SpiderCellarPassage"
+      ]
+     ],
+     [
+      "Hammer",
+      "SPKey",
+      [
+       "BarrelOldHouse"
+      ]
+     ],
+     [
+      "Pliers",
+      "SPKey",
+      [
+       "BehindFan"
+      ]
+     ],
+     [
+      "Hammer",
+      "SPKey",
+      [
+       "DrawerCribRoom"
+      ]
+     ]
+    ],
+    "contained": []
+   },
+   {
+    "name": "DrawerCribRoom",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_DrawerCribRoom",
+    "pos": [
+     -11.35,
+     28.81,
+     -4.76
+    ],
+    "allowed": [
+     "MasterKey",
+     "CarKey",
+     "RedCog",
+     "OrangeCog",
+     "PDKey",
+     "SafeKey",
+     "Pliers",
+     "WPKey",
+     "PlayKey",
+     "Shotgun_Trigger",
+     "SparkPlug",
+     "Meat",
+     "Wrench",
+     "Remote",
+     "RustyKey",
+     "WheelCrank",
+     "SPKey"
+    ],
+    "exclude": [],
+    "prio": 7,
+    "required": [
+     "Hammer"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "BehindFan",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Fan",
+    "pos": [
+     -16.17,
+     30.54,
+     7.48
+    ],
+    "allowed": [
+     "MasterKey",
+     "CarKey",
+     "RedCog",
+     "OrangeCog",
+     "PDKey",
+     "SafeKey",
+     "SPKey",
+     "WPKey",
+     "PlayKey",
+     "Melon",
+     "SparkPlug",
+     "Meat",
+     "Wrench",
+     "Remote",
+     "RustyKey",
+     "CarBattery",
+     "WheelCrank"
+    ],
+    "exclude": [],
+    "prio": 6,
+    "required": [
+     "Pliers",
+     "Hammer"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "BirdCage",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_BirdCage",
+    "pos": [
+     8.05,
+     15.11,
+     -40.0
+    ],
+    "allowed": [
+     "Pliers",
+     "RustyKey",
+     "PDKey",
+     "MasterKey",
+     "SafeKey",
+     "SPKey",
+     "WPKey",
+     "PlayKey",
+     "RedCog",
+     "OrangeCog",
+     "CarKey",
+     "SparkPlug",
+     "Remote",
+     "WheelCrank",
+     "Wrench"
+    ],
+    "exclude": [],
+    "prio": 5,
+    "required": [
+     "BirdSeed"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "BarrelOldHouse",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_BarrelPlankRoom",
+    "pos": [
+     -9.98,
+     15.11,
+     -29.63
+    ],
+    "allowed": [],
+    "exclude": [
+     "PlayKey",
+     "Shotgun_Barrel",
+     "Shotgun_Buttstock",
+     "Shotgun_Trigger",
+     "Hammer"
+    ],
+    "prio": 8,
+    "required": [
+     "Hammer"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "SewerTable",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_SewerRoom",
+    "pos": [
+     -6.55,
+     9.67,
+     -39.79
+    ],
+    "allowed": [],
+    "exclude": [
+     "Shotgun_Trigger",
+     "Shotgun_Barrel",
+     "Shotgun_Buttstock",
+     "WPKey"
+    ],
+    "prio": 9,
+    "required": [
+     "WPKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "SpiderCellarPassage",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_SpiderCellarPassage",
+    "pos": [
+     0.01,
+     3.06,
+     -37.15
+    ],
+    "allowed": [],
+    "exclude": [
+     "WPKey",
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "WheelCrank"
+    ],
+    "prio": 10,
+    "required": [
+     "WheelCrank"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "Safe",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Safe",
+    "pos": [
+     7.06,
+     7.99,
+     0.85
+    ],
+    "allowed": [],
+    "exclude": [
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "SafeKey"
+    ],
+    "prio": 11,
+    "required": [
+     "SafeKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "Car",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Car",
+    "pos": [
+     -1.1,
+     2.54,
+     -0.04
+    ],
+    "allowed": [],
+    "exclude": [
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "CarKey"
+    ],
+    "prio": 12,
+    "required": [
+     "CarKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "Well",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Bucket",
+    "pos": [
+     30.64,
+     5.19,
+     -23.18
+    ],
+    "allowed": [],
+    "exclude": [
+     "WPKey",
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "Winch"
+    ],
+    "prio": 13,
+    "required": [
+     "Winch"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "RemoteRoom",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_RemoteControl",
+    "pos": [
+     5.3,
+     15.84,
+     3.13
+    ],
+    "allowed": [],
+    "exclude": [
+     "WPKey",
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "Remote"
+    ],
+    "prio": 14,
+    "required": [
+     "Remote"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "CoffinSpiderCellar",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (98) (SpiderBox)",
+    "pos": [
+     15.63,
+     7.42,
+     -28.58
+    ],
+    "allowed": [
+     "Winch",
+     "Pliers",
+     "SPKey",
+     "SafeKey",
+     "Melon",
+     "PDKey",
+     "CarKey",
+     "Meat",
+     "Wrench",
+     "Remote",
+     "WheelCrank",
+     "RustyKey",
+     "MasterKey",
+     "Hammer",
+     "RedCog",
+     "OrangeCog",
+     "BirdSeed"
+    ],
+    "exclude": [],
+    "prio": 7,
+    "required": [],
+    "forbidden": [],
+    "contained": []
+   }
+  ],
+  "requiredEscape": [
+   "Pliers",
+   "MasterKey",
+   "Hammer",
+   "PDKey",
+   "SafeKey",
+   "RustyKey",
+   "ChainCutter",
+   "WoodenStick",
+   "Wrench",
+   "CarKey",
+   "CarBattery",
+   "Engine",
+   "Gas",
+   "SparkPlug"
+  ],
+  "areas": [
+   {
+    "name": "BasementArea",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (1)",
+      "pos": [
+       1.1,
+       10.04,
+       5.6
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (3)",
+      "pos": [
+       -3.03,
+       10.32,
+       3.09
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Garage",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (5)",
+      "pos": [
+       6.89,
+       3.2,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (7)",
+      "pos": [
+       -1.19,
+       3.2,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (9)",
+      "pos": [
+       -0.05,
+       3.2,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (11)",
+      "pos": [
+       -1.83,
+       4.75,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (12)",
+      "pos": [
+       3.96,
+       4.75,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (14)",
+      "pos": [
+       6.97,
+       4.38,
+       6.02
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (15)",
+      "pos": [
+       -0.27,
+       4.74,
+       10.99
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (16)",
+      "pos": [
+       4.04,
+       3.4,
+       -0.78
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Living",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (19)",
+      "pos": [
+       -18.7,
+       15.37,
+       0.61
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (20)",
+      "pos": [
+       -7.95,
+       15.04,
+       5.32
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (21)",
+      "pos": [
+       -7.95,
+       13.89,
+       4.36
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (23)",
+      "pos": [
+       -7.95,
+       16.95,
+       4.36
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (25)",
+      "pos": [
+       -15.35,
+       15.54,
+       -2.88
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (26)",
+      "pos": [
+       -16.07,
+       14.49,
+       -3.45
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (28)",
+      "pos": [
+       -17.8,
+       13.79,
+       -3.45
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kitchen",
+    "max": 3,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (29)",
+      "pos": [
+       9.17,
+       15.93,
+       -7.13
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (30)",
+      "pos": [
+       3.45,
+       16.57,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (32)",
+      "pos": [
+       4.16,
+       15.27,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (34)",
+      "pos": [
+       3.55,
+       13.85,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (35)",
+      "pos": [
+       11.5,
+       14.85,
+       8.59
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (36)",
+      "pos": [
+       18.4,
+       13.78,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (37)",
+      "pos": [
+       18.4,
+       14.95,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (38)",
+      "pos": [
+       18.4,
+       16.51,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (39)",
+      "pos": [
+       18.4,
+       16.51,
+       8.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (40)",
+      "pos": [
+       18.29,
+       16.19,
+       2.02
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (41)",
+      "pos": [
+       18.21,
+       14.54,
+       8.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (42)",
+      "pos": [
+       18.27,
+       14.54,
+       3.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (43)",
+      "pos": [
+       15.12,
+       14.54,
+       -0.15
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (44)",
+      "pos": [
+       12.95,
+       14.54,
+       -0.27
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (45)",
+      "pos": [
+       13.1,
+       17.71,
+       -0.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (46)",
+      "pos": [
+       15.58,
+       17.71,
+       -0.73
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bathroom",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (47)",
+      "pos": [
+       6.99,
+       22.81,
+       4.76
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (48)",
+      "pos": [
+       6.88,
+       22.81,
+       7.56
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (49)",
+      "pos": [
+       9.56,
+       21.79,
+       12.3
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (50)",
+      "pos": [
+       15.69,
+       21.79,
+       12.29
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bedrooms",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (51)",
+      "pos": [
+       13.49,
+       21.87,
+       -11.95
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (52)",
+      "pos": [
+       12.63,
+       20.95,
+       -11.95
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (56)",
+      "pos": [
+       -8.71,
+       22.61,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (58)",
+      "pos": [
+       -9.52,
+       21.86,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (61)",
+      "pos": [
+       -9.22,
+       20.92,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (62)",
+      "pos": [
+       -14.69,
+       24.48,
+       -7.58
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bedroom GrannyGrandpa",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (64)",
+      "pos": [
+       -14.36,
+       22.65,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (66)",
+      "pos": [
+       -13.03,
+       21.8,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (68)",
+      "pos": [
+       -14.41,
+       21.06,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (69)",
+      "pos": [
+       -14.55,
+       23.09,
+       -14.61
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cellar",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (70)",
+      "pos": [
+       1.81,
+       18.17,
+       -19.24
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (71)",
+      "pos": [
+       0.84,
+       19.98,
+       -18.96
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (72)",
+      "pos": [
+       3.11,
+       19.62,
+       -17.0
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (73)",
+      "pos": [
+       -3.75,
+       19.38,
+       -15.23
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (75)",
+      "pos": [
+       -4.91,
+       21.04,
+       -15.23
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (76)",
+      "pos": [
+       -5.82,
+       21.04,
+       -16.52
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (77)",
+      "pos": [
+       -5.82,
+       19.47,
+       -17.06
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (78)",
+      "pos": [
+       -6.67,
+       14.8,
+       -19.11
+      ]
+     }
+    ]
+   },
+   {
+    "name": "OldHouse",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (82)",
+      "pos": [
+       8.16,
+       12.89,
+       -30.74
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (83)",
+      "pos": [
+       8.23,
+       12.96,
+       -34.74
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (79)",
+      "pos": [
+       -2.1,
+       15.57,
+       -36.99
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (80)",
+      "pos": [
+       -2.91,
+       15.57,
+       -39.4
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Attic",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (84)",
+      "pos": [
+       -24.53,
+       21.25,
+       1.67
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (85)",
+      "pos": [
+       -26.55,
+       21.25,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (86)",
+      "pos": [
+       12.85,
+       27.4,
+       3.91
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Backyard",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (87)",
+      "pos": [
+       21.68,
+       13.98,
+       -20.29
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (89)",
+      "pos": [
+       31.81,
+       15.18,
+       -3.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (91)",
+      "pos": [
+       34.25,
+       14.84,
+       -7.39
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (92)",
+      "pos": [
+       14.02,
+       9.81,
+       -3.65
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Spider Cellar",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (93)",
+      "pos": [
+       14.14,
+       5.27,
+       -9.07
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (94)",
+      "pos": [
+       -7.94,
+       4.46,
+       -14.57
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (95)",
+      "pos": [
+       -15.79,
+       12.45,
+       -33.84
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (96)",
+      "pos": [
+       1.61,
+       7.79,
+       -27.31
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (97)",
+      "pos": [
+       -16.6,
+       8.06,
+       -3.02
+      ]
+     }
+    ]
+   }
+  ],
+  "flags": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "chance": 0.699999988079071
+ },
+ "SeedSystemManager_1.0": {
+  "items": [
+   {
+    "go": "Main_CuttingPliers / 2",
+    "itemName": "Pliers",
+    "cat": 2,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_MasterKey / 1",
+    "itemName": "MasterKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.31,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Hammer / 2",
+    "itemName": "Hammer",
+    "cat": 2,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_PadlockKey / 1",
+    "itemName": "PDKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.14,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SafeKey / 3",
+    "itemName": "SafeKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.43,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_PadlockCode / 1",
+    "itemName": "Code",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   }
+  ],
+  "puzzles": [
+   {
+    "name": "Safe",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Safe",
+    "pos": [
+     7.06,
+     7.99,
+     0.85
+    ],
+    "allowed": [],
+    "exclude": [
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "SafeKey"
+    ],
+    "prio": 11,
+    "required": [
+     "SafeKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   }
+  ],
+  "requiredEscape": [
+   "Pliers",
+   "MasterKey",
+   "Hammer",
+   "PDKey"
+  ],
+  "areas": [
+   {
+    "name": "BasementArea",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (1)",
+      "pos": [
+       1.1,
+       10.04,
+       5.6
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (3)",
+      "pos": [
+       -3.03,
+       10.32,
+       3.09
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Living",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (19)",
+      "pos": [
+       -18.7,
+       15.37,
+       0.61
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (20)",
+      "pos": [
+       -7.95,
+       15.04,
+       5.32
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (21)",
+      "pos": [
+       -7.95,
+       13.89,
+       4.36
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (23)",
+      "pos": [
+       -7.95,
+       16.95,
+       4.36
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (25)",
+      "pos": [
+       -15.35,
+       15.54,
+       -2.88
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (26)",
+      "pos": [
+       -16.07,
+       14.49,
+       -3.45
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (28)",
+      "pos": [
+       -17.8,
+       13.79,
+       -3.45
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kitchen",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (29)",
+      "pos": [
+       9.17,
+       15.93,
+       -7.13
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (30)",
+      "pos": [
+       3.45,
+       16.57,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (32)",
+      "pos": [
+       4.16,
+       15.27,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (34)",
+      "pos": [
+       3.55,
+       13.85,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (35)",
+      "pos": [
+       11.5,
+       14.85,
+       8.59
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (36)",
+      "pos": [
+       18.4,
+       13.78,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (37)",
+      "pos": [
+       18.4,
+       14.95,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (38)",
+      "pos": [
+       18.4,
+       16.51,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (39)",
+      "pos": [
+       18.4,
+       16.51,
+       8.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (40)",
+      "pos": [
+       18.29,
+       16.19,
+       2.02
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (41)",
+      "pos": [
+       18.21,
+       14.54,
+       8.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (42)",
+      "pos": [
+       18.27,
+       14.54,
+       3.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (43)",
+      "pos": [
+       15.12,
+       14.54,
+       -0.15
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (44)",
+      "pos": [
+       12.95,
+       14.54,
+       -0.27
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (45)",
+      "pos": [
+       13.1,
+       17.71,
+       -0.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (46)",
+      "pos": [
+       15.58,
+       17.71,
+       -0.73
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bathroom",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (47)",
+      "pos": [
+       6.99,
+       22.81,
+       4.76
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (48)",
+      "pos": [
+       6.88,
+       22.81,
+       7.56
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (49)",
+      "pos": [
+       9.56,
+       21.79,
+       12.3
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (50)",
+      "pos": [
+       15.69,
+       21.79,
+       12.29
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bedrooms",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (51)",
+      "pos": [
+       13.49,
+       21.87,
+       -11.95
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (52)",
+      "pos": [
+       12.63,
+       20.95,
+       -11.95
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (56)",
+      "pos": [
+       -8.71,
+       22.61,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (58)",
+      "pos": [
+       -9.52,
+       21.86,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (61)",
+      "pos": [
+       -9.22,
+       20.92,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (62)",
+      "pos": [
+       -14.69,
+       24.48,
+       -7.58
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bedroom GrannyGrandpa",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (64)",
+      "pos": [
+       -14.36,
+       22.65,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (66)",
+      "pos": [
+       -13.03,
+       21.8,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (68)",
+      "pos": [
+       -14.41,
+       21.06,
+       -0.71
+      ]
+     }
+    ]
+   }
+  ],
+  "flags": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "chance": 0.699999988079071
+ },
+ "SeedSystemManager_More": {
+  "items": [
+   {
+    "go": "Main_CuttingPliers / 2",
+    "itemName": "Pliers",
+    "cat": 2,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_MasterKey / 1",
+    "itemName": "MasterKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.31,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Hammer / 2",
+    "itemName": "Hammer",
+    "cat": 2,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_PadlockKey / 1",
+    "itemName": "PDKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.14,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SafeKey / 3",
+    "itemName": "SafeKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.43,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_WeaponKey / 3",
+    "itemName": "WPKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.71,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Battery / 1",
+    "itemName": "Battery",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_WinchHandle / 3",
+    "itemName": "Winch",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Watermelon / 3",
+    "itemName": "Melon",
+    "cat": 3,
+    "contained": [
+     "SparkPlug",
+     "PlayKey",
+     "PDKey",
+     "MasterKey",
+     "RustyKey",
+     "CarKey",
+     "Remote",
+     "WPKey",
+     "RedCog",
+     "OrangeCog",
+     "CabinetKey"
+    ],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_PlayHouseKey / 3",
+    "itemName": "PlayKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_RedCogwheel(1) / 3",
+    "itemName": "RedCog",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_OrangeCogwheel(2) / 3",
+    "itemName": "OrangeCog",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_ShotgunBarrel(3)",
+    "itemName": "Shotgun_Barrel",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_ShotgunButtstock(2)",
+    "itemName": "Shotgun_Buttstock",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_ShotgunTrigger(1)",
+    "itemName": "Shotgun_Trigger",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_CarKey / 2",
+    "itemName": "CarKey",
+    "cat": 2,
+    "contained": [],
+    "pos": [
+     25.56,
+     4.27,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SparkPlug / 1",
+    "itemName": "SparkPlug",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Gasoline / 1",
+    "itemName": "Gas",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_EnginePart / 1",
+    "itemName": "Engine",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_CarBattery / 1",
+    "itemName": "CarBattery",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Wrench / 1",
+    "itemName": "Wrench",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_Book / 3",
+    "itemName": "Book",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SpiderMeat / 3",
+    "itemName": "Meat",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_SpecialKey / 3",
+    "itemName": "SPKey",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_RemoteControl / 3",
+    "itemName": "Remote",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_BirdSeedBox / 3",
+    "itemName": "BirdSeed",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_WheelCrank / 3",
+    "itemName": "WheelCrank",
+    "cat": 3,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_ChainCutter / 2",
+    "itemName": "ChainCutter",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_WoodenStick / 1",
+    "itemName": "WoodenStick",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_RustyPadlockKey / 1",
+    "itemName": "RustyKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Main_PadlockCode / 1",
+    "itemName": "Code",
+    "cat": 4,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Extra_RoboDataContrainer / 1",
+    "itemName": "RoboData",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Extra_ElectricBaton / 1",
+    "itemName": "ElectricBaton",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Extra_ElectricCoilKey / 1",
+    "itemName": "CabinetKey",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.56,
+     3.8,
+     -0.97
+    ]
+   },
+   {
+    "go": "Extra_StabilizerFuse / 1",
+    "itemName": "Fuse",
+    "cat": 1,
+    "contained": [],
+    "pos": [
+     25.97,
+     4.2,
+     -0.37
+    ]
+   }
+  ],
+  "puzzles": [
+   {
+    "name": "ScrewHoleCellar",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_ScrewHoleCellar",
+    "pos": [
+     0.4,
+     8.68,
+     -18.34
+    ],
+    "allowed": [
+     "MasterKey",
+     "PDKey",
+     "SafeKey",
+     "RustyKey",
+     "PlayKey",
+     "OrangeCog",
+     "RedCog",
+     "CarKey",
+     "SparkPlug",
+     "Remote",
+     "Fuse"
+    ],
+    "exclude": [],
+    "prio": 2,
+    "required": [
+     "WPKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "ScrewHoleSpiderCellar",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_ScrewHoleSpiderCellar",
+    "pos": [
+     29.63,
+     3.06,
+     -23.47
+    ],
+    "allowed": [
+     "MasterKey",
+     "PDKey",
+     "SafeKey",
+     "RustyKey",
+     "PlayKey",
+     "OrangeCog",
+     "RedCog",
+     "CarKey",
+     "SparkPlug",
+     "Remote",
+     "RoboData",
+     "CabinetKey",
+     "Fuse"
+    ],
+    "exclude": [],
+    "prio": 4,
+    "required": [
+     "WPKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "ToyLock",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_PlayHouse",
+    "pos": [
+     6.89,
+     13.49,
+     -22.06
+    ],
+    "allowed": [
+     "MasterKey",
+     "PDKey",
+     "SparkPlug",
+     "RustyKey",
+     "CarKey",
+     "Remote",
+     "SafeKey",
+     "CabinetKey",
+     "RoboData"
+    ],
+    "exclude": [],
+    "prio": 1,
+    "required": [
+     "RedCog",
+     "OrangeCog",
+     "PlayKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "Melon",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Melon",
+    "pos": [
+     23.13,
+     13.43,
+     -18.92
+    ],
+    "allowed": [
+     "SparkPlug",
+     "PlayKey",
+     "PDKey",
+     "MasterKey",
+     "RustyKey",
+     "CarKey",
+     "Remote",
+     "WPKey",
+     "RedCog",
+     "OrangeCog",
+     "CabinetKey"
+    ],
+    "exclude": [],
+    "prio": 3,
+    "required": [],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "AtticSpiderLocker",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_AtticSpider",
+    "pos": [
+     5.71,
+     35.91,
+     9.32
+    ],
+    "allowed": [],
+    "exclude": [
+     "Pliers",
+     "Hammer",
+     "RedCog",
+     "OrangeCog",
+     "Shotgun_Buttstock",
+     "Shotgun_Trigger",
+     "Shotgun_Barrel",
+     "WPKey",
+     "SPKey",
+     "Meat"
+    ],
+    "prio": 8,
+    "required": [
+     "Meat",
+     "SPKey"
+    ],
+    "forbidden": [
+     [
+      "SafeKey",
+      "SPKey",
+      [
+       "Safe"
+      ]
+     ],
+     [
+      "Remote",
+      "SPKey",
+      [
+       "RemoteRoom"
+      ]
+     ],
+     [
+      "BirdSeed",
+      "SPKey",
+      [
+       "BirdCage"
+      ]
+     ],
+     [
+      "Winch",
+      "SPKey",
+      [
+       "Well"
+      ]
+     ],
+     [
+      "CarKey",
+      "SPKey",
+      [
+       "Car"
+      ]
+     ],
+     [
+      "WheelCrank",
+      "SPKey",
+      [
+       "SpiderCellarPassage"
+      ]
+     ],
+     [
+      "Hammer",
+      "SPKey",
+      [
+       "BarrelOldHouse"
+      ]
+     ],
+     [
+      "Pliers",
+      "SPKey",
+      [
+       "BehindFan"
+      ]
+     ],
+     [
+      "Hammer",
+      "SPKey",
+      [
+       "DrawerCribRoom"
+      ]
+     ]
+    ],
+    "contained": []
+   },
+   {
+    "name": "DrawerCribRoom",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_DrawerCribRoom",
+    "pos": [
+     -11.35,
+     28.81,
+     -4.76
+    ],
+    "allowed": [
+     "MasterKey",
+     "CarKey",
+     "RedCog",
+     "OrangeCog",
+     "PDKey",
+     "SafeKey",
+     "Pliers",
+     "WPKey",
+     "PlayKey",
+     "Shotgun_Trigger",
+     "SparkPlug",
+     "Meat",
+     "Wrench",
+     "Remote",
+     "RustyKey",
+     "SPKey",
+     "WheelCrank",
+     "RoboData"
+    ],
+    "exclude": [],
+    "prio": 7,
+    "required": [
+     "Hammer"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "BehindFan",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Fan",
+    "pos": [
+     -16.17,
+     30.54,
+     7.48
+    ],
+    "allowed": [
+     "MasterKey",
+     "CarKey",
+     "RedCog",
+     "OrangeCog",
+     "PDKey",
+     "SafeKey",
+     "SPKey",
+     "WPKey",
+     "PlayKey",
+     "Melon",
+     "SparkPlug",
+     "Meat",
+     "Wrench",
+     "Remote",
+     "RustyKey",
+     "CarBattery",
+     "WheelCrank",
+     "CabinetKey",
+     "RoboData",
+     "Fuse"
+    ],
+    "exclude": [],
+    "prio": 6,
+    "required": [
+     "Pliers",
+     "Hammer"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "BirdCage",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_BirdCage",
+    "pos": [
+     8.05,
+     15.11,
+     -40.0
+    ],
+    "allowed": [
+     "Pliers",
+     "RustyKey",
+     "PDKey",
+     "MasterKey",
+     "SafeKey",
+     "SPKey",
+     "WPKey",
+     "PlayKey",
+     "RedCog",
+     "OrangeCog",
+     "CarKey",
+     "SparkPlug",
+     "Remote",
+     "WheelCrank",
+     "Wrench",
+     "RoboData",
+     "CabinetKey",
+     "Fuse"
+    ],
+    "exclude": [],
+    "prio": 5,
+    "required": [
+     "BirdSeed"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "BarrelOldHouse",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_BarrelPlankRoom",
+    "pos": [
+     -9.98,
+     15.11,
+     -29.63
+    ],
+    "allowed": [],
+    "exclude": [
+     "PlayKey",
+     "Shotgun_Barrel",
+     "Shotgun_Buttstock",
+     "Shotgun_Trigger",
+     "Hammer"
+    ],
+    "prio": 9,
+    "required": [
+     "Hammer"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "SewerTable",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_SewerRoom",
+    "pos": [
+     -6.55,
+     9.67,
+     -39.79
+    ],
+    "allowed": [],
+    "exclude": [
+     "Shotgun_Trigger",
+     "Shotgun_Barrel",
+     "Shotgun_Buttstock",
+     "WPKey"
+    ],
+    "prio": 10,
+    "required": [
+     "WPKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "SpiderCellarPassage",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_SpiderCellarPassage",
+    "pos": [
+     0.01,
+     3.06,
+     -37.15
+    ],
+    "allowed": [],
+    "exclude": [
+     "WPKey",
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "WheelCrank"
+    ],
+    "prio": 11,
+    "required": [
+     "WheelCrank"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "Safe",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Safe",
+    "pos": [
+     7.06,
+     7.99,
+     0.85
+    ],
+    "allowed": [],
+    "exclude": [
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "SafeKey"
+    ],
+    "prio": 12,
+    "required": [
+     "SafeKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "Car",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Car",
+    "pos": [
+     -1.1,
+     2.54,
+     -0.04
+    ],
+    "allowed": [],
+    "exclude": [
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "CarKey"
+    ],
+    "prio": 13,
+    "required": [
+     "CarKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "Well",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Bucket",
+    "pos": [
+     30.64,
+     5.19,
+     -23.18
+    ],
+    "allowed": [],
+    "exclude": [
+     "WPKey",
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "Winch"
+    ],
+    "prio": 14,
+    "required": [
+     "Winch"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "RemoteRoom",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_RemoteControl",
+    "pos": [
+     5.3,
+     15.84,
+     3.13
+    ],
+    "allowed": [],
+    "exclude": [
+     "WPKey",
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "Remote"
+    ],
+    "prio": 15,
+    "required": [
+     "Remote"
+    ],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "WeightPuzzle",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_Weight",
+    "pos": [
+     -29.13,
+     35.52,
+     -6.9
+    ],
+    "allowed": [
+     "PlayKey",
+     "PDKey",
+     "CarBattery",
+     "CarKey",
+     "MasterKey",
+     "SafeKey",
+     "ChainCutter",
+     "RoboData",
+     "WheelCrank",
+     "CabinetKey",
+     "Wrench",
+     "SparkPlug",
+     "Fuse"
+    ],
+    "exclude": [],
+    "prio": 15,
+    "required": [
+     "SPKey"
+    ],
+    "forbidden": [
+     [
+      "SafeKey",
+      "SPKey",
+      [
+       "Safe"
+      ]
+     ],
+     [
+      "CarKey",
+      "SPKey",
+      [
+       "Car"
+      ]
+     ],
+     [
+      "WheelCrank",
+      "SPKey",
+      [
+       "SpiderCellarPassage"
+      ]
+     ]
+    ],
+    "contained": []
+   },
+   {
+    "name": "CoffinSpiderCellar",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (98) (SpiderBox)",
+    "pos": [
+     15.63,
+     7.42,
+     -28.58
+    ],
+    "allowed": [
+     "Winch",
+     "Pliers",
+     "SPKey",
+     "SafeKey",
+     "Melon",
+     "PDKey",
+     "CarKey",
+     "Meat",
+     "Wrench",
+     "Remote",
+     "WheelCrank",
+     "RustyKey",
+     "MasterKey",
+     "Hammer",
+     "RedCog",
+     "OrangeCog",
+     "BirdSeed"
+    ],
+    "exclude": [],
+    "prio": 7,
+    "required": [],
+    "forbidden": [],
+    "contained": []
+   },
+   {
+    "name": "SubBasementSpawns",
+    "spawn": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/PuzzleSpots/PuzzleSpot_SubBasement",
+    "pos": [
+     11.2,
+     5.81,
+     24.93
+    ],
+    "allowed": [],
+    "exclude": [
+     "WPKey",
+     "Shotgun_Trigger",
+     "Shotgun_Buttstock",
+     "Shotgun_Barrel",
+     "Remote",
+     "Fuse"
+    ],
+    "prio": 16,
+    "required": [
+     "WPKey"
+    ],
+    "forbidden": [],
+    "contained": []
+   }
+  ],
+  "requiredEscape": [
+   "Pliers",
+   "MasterKey",
+   "Hammer",
+   "PDKey",
+   "SafeKey",
+   "RustyKey",
+   "ChainCutter",
+   "WoodenStick",
+   "Wrench",
+   "CarKey",
+   "CarBattery",
+   "Engine",
+   "Gas",
+   "SparkPlug",
+   "CabinetKey",
+   "Baton",
+   "RoboData",
+   "Fuse"
+  ],
+  "areas": [
+   {
+    "name": "BasementArea",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (1)",
+      "pos": [
+       1.1,
+       10.04,
+       5.6
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (3)",
+      "pos": [
+       -3.03,
+       10.32,
+       3.09
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Garage",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (5)",
+      "pos": [
+       6.89,
+       3.2,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (7)",
+      "pos": [
+       -1.19,
+       3.2,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (9)",
+      "pos": [
+       -0.05,
+       3.2,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (11)",
+      "pos": [
+       -1.83,
+       4.75,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (12)",
+      "pos": [
+       3.96,
+       4.75,
+       -5.92
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (14)",
+      "pos": [
+       6.97,
+       4.38,
+       6.02
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (15)",
+      "pos": [
+       -0.27,
+       4.74,
+       10.99
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (16)",
+      "pos": [
+       4.04,
+       3.4,
+       -0.78
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Living",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (19)",
+      "pos": [
+       -18.7,
+       15.37,
+       0.61
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (20)",
+      "pos": [
+       -7.95,
+       15.04,
+       5.32
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (21)",
+      "pos": [
+       -7.95,
+       13.89,
+       4.36
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (23)",
+      "pos": [
+       -7.95,
+       16.95,
+       4.36
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (25)",
+      "pos": [
+       -15.35,
+       15.54,
+       -2.88
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (26)",
+      "pos": [
+       -16.07,
+       14.49,
+       -3.45
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (28)",
+      "pos": [
+       -17.8,
+       13.79,
+       -3.45
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kitchen",
+    "max": 3,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (29)",
+      "pos": [
+       9.17,
+       15.93,
+       -7.13
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (30)",
+      "pos": [
+       3.45,
+       16.57,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (32)",
+      "pos": [
+       4.16,
+       15.27,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (34)",
+      "pos": [
+       3.55,
+       13.85,
+       -12.17
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (35)",
+      "pos": [
+       11.5,
+       14.85,
+       8.59
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (36)",
+      "pos": [
+       18.4,
+       13.78,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (37)",
+      "pos": [
+       18.4,
+       14.95,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (38)",
+      "pos": [
+       18.4,
+       16.51,
+       12.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (39)",
+      "pos": [
+       18.4,
+       16.51,
+       8.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (40)",
+      "pos": [
+       18.29,
+       16.19,
+       2.02
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (41)",
+      "pos": [
+       18.21,
+       14.54,
+       8.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (42)",
+      "pos": [
+       18.27,
+       14.54,
+       3.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (43)",
+      "pos": [
+       15.12,
+       14.54,
+       -0.15
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (44)",
+      "pos": [
+       12.95,
+       14.54,
+       -0.27
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (45)",
+      "pos": [
+       13.1,
+       17.71,
+       -0.73
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (46)",
+      "pos": [
+       15.58,
+       17.71,
+       -0.73
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bathroom",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (47)",
+      "pos": [
+       6.99,
+       22.81,
+       4.76
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (48)",
+      "pos": [
+       6.88,
+       22.81,
+       7.56
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (49)",
+      "pos": [
+       9.56,
+       21.79,
+       12.3
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (50)",
+      "pos": [
+       15.69,
+       21.79,
+       12.29
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bedrooms",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (51)",
+      "pos": [
+       13.49,
+       21.87,
+       -11.95
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (52)",
+      "pos": [
+       12.63,
+       20.95,
+       -11.95
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (56)",
+      "pos": [
+       -8.71,
+       22.61,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (58)",
+      "pos": [
+       -9.52,
+       21.86,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (61)",
+      "pos": [
+       -9.22,
+       20.92,
+       -2.47
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (62)",
+      "pos": [
+       -14.69,
+       24.48,
+       -7.58
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bedroom GrannyGrandpa",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (64)",
+      "pos": [
+       -14.36,
+       22.65,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (66)",
+      "pos": [
+       -13.03,
+       21.8,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (68)",
+      "pos": [
+       -14.41,
+       21.06,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (69)",
+      "pos": [
+       -14.55,
+       23.09,
+       -14.61
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cellar",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (70)",
+      "pos": [
+       1.81,
+       18.17,
+       -19.24
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (71)",
+      "pos": [
+       0.84,
+       19.98,
+       -18.96
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (72)",
+      "pos": [
+       3.11,
+       19.62,
+       -17.0
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (73)",
+      "pos": [
+       -3.75,
+       19.38,
+       -15.23
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (75)",
+      "pos": [
+       -4.91,
+       21.04,
+       -15.23
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (76)",
+      "pos": [
+       -5.82,
+       21.04,
+       -16.52
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (77)",
+      "pos": [
+       -5.82,
+       19.47,
+       -17.06
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (78)",
+      "pos": [
+       -6.67,
+       14.8,
+       -19.11
+      ]
+     }
+    ]
+   },
+   {
+    "name": "OldHouse",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (82)",
+      "pos": [
+       8.16,
+       12.89,
+       -30.74
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (83)",
+      "pos": [
+       8.23,
+       12.96,
+       -34.74
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (79)",
+      "pos": [
+       -2.1,
+       15.57,
+       -36.99
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (80)",
+      "pos": [
+       -2.91,
+       15.57,
+       -39.4
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Attic",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (84)",
+      "pos": [
+       -24.53,
+       21.25,
+       1.67
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (85)",
+      "pos": [
+       -26.55,
+       21.25,
+       -0.71
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (86)",
+      "pos": [
+       12.85,
+       27.4,
+       3.91
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Backyard",
+    "max": 1,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (87)",
+      "pos": [
+       21.68,
+       13.98,
+       -20.29
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (89)",
+      "pos": [
+       31.81,
+       15.18,
+       -3.43
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (91)",
+      "pos": [
+       34.25,
+       14.84,
+       -7.39
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (92)",
+      "pos": [
+       14.02,
+       9.81,
+       -3.65
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Spider Cellar",
+    "max": 2,
+    "allowed": [],
+    "mandatory": "",
+    "spots": [
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (93)",
+      "pos": [
+       14.14,
+       5.27,
+       -9.07
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (94)",
+      "pos": [
+       -7.94,
+       4.46,
+       -14.57
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (95)",
+      "pos": [
+       -15.79,
+       12.45,
+       -33.84
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (96)",
+      "pos": [
+       1.61,
+       7.79,
+       -27.31
+      ]
+     },
+     {
+      "path": "Objects/MainItemSelection/ItemSpawnsAcrossMap (Seed System)/FreeSpots/Spot (97)",
+      "pos": [
+       -16.6,
+       8.06,
+       -3.02
+      ]
+     }
+    ]
+   }
+  ],
+  "flags": [
+   true,
+   true,
+   true,
+   false
+  ],
+  "chance": 0.699999988079071
+ }
+}

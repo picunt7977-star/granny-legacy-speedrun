@@ -1,0 +1,10 @@
+# не мод
+unlock.py
+unlock.reg
+granny.launcher.bak
+# сборка и мусор
+*.obj
+*.lib
+*.dll
+__pycache__/
+re/venv/
