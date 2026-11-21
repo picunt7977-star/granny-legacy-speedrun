@@ -244,6 +244,8 @@ static const struct { int idx; float col, row, w; const char *label; } KL[] = {
 #define PAD_H (4 * STEP - 6 - STEP)
 
 static void *key_bd[HK], *hud_timer_sh, *hud_caption;
+static int inp_mode = 1, inp_fade = 1;  // [hud] input: 1 — полный, 2 — компактный, 0 — нет; fade — затухание отпущенных клавиш
+static u64 rel_t[HK];
 
 static void hud_create(void) {
     hud_alive = 0;
@@ -276,31 +278,47 @@ static void hud_create(void) {
     hud_hint = make_text(root, "hint", CARD_X + 16, CARD_Y + 84, CARD_W - 32, 16, 12, 5, 0, "");
     if (hud_hint) set_color(hud_hint, 0.62f, 0.62f, 0.62f, 1);
 
-    // карточка ввода: клавиши
-    make_image(root, "card", CARD_X, INPUT_Y, CARD_W, 4 * STEP - 6 + 28, 0, 0, 0, 0.62f);
-    for (int i = 0; i < (int)(sizeof KL / sizeof KL[0]); i++) {
-        float x = KX + KL[i].col * STEP, y = KY + KL[i].row * STEP, w = KL[i].w * STEP - (STEP - CELL);
-        int k = KL[i].idx;
-        key_bg[k] = make_cap(root, x, y, w, CELL, &key_bd[k]);
-        key_tx[k] = make_text(root, "ktx", x, y, w, CELL, KL[i].w > 1 ? 11 : 14, 4 /*MiddleCenter*/, 1, KL[i].label);
-        if (key_tx[k]) set_color(key_tx[k], 0.85f, 0.85f, 0.85f, 1);
-    }
-    // мышь: кнопки L | M | R и поле движения
-    {
-        float bw = (MW - 4 * 2 - 12) / 2;
-        const struct { int idx; float x, w; const char *l; } MB[] = {
-            {9, MX, bw, "L"}, {11, MX + bw + 4, 12, ""}, {10, MX + bw + 4 + 12 + 4, bw, "R"}};
-        for (int i = 0; i < 3; i++) {
-            int k = MB[i].idx;
-            key_bg[k] = make_cap(root, MB[i].x, KY, MB[i].w, CELL, &key_bd[k]);
-            key_tx[k] = make_text(root, "mtx", MB[i].x, KY, MB[i].w, CELL, 12, 4, 1, MB[i].l);
+    // карточка ввода: клавиши (+ мышь)
+    inp_mode = cfg("hud", "input", 1); inp_fade = cfg("hud", "fade", 1);
+    dot_rt = 0;
+    for (int i = 0; i < HK; i++) rel_t[i] = 0;
+    if (inp_mode) {
+        float cw = inp_mode == 2 ? 4 * STEP - 6 + 28 : CARD_W;
+        float cx = CARD_X + CARD_W - cw;   // карточка прижата к правому краю
+        float kx = cx + 14;
+        make_image(root, "card", cx, INPUT_Y, cw, 4 * STEP - 6 + 28, 0, 0, 0, 0.62f);
+        for (int i = 0; i < (int)(sizeof KL / sizeof KL[0]); i++) {
+            float x = kx + KL[i].col * STEP, y = KY + KL[i].row * STEP, w = KL[i].w * STEP - (STEP - CELL);
+            int k = KL[i].idx;
+            key_bg[k] = make_cap(root, x, y, w, CELL, &key_bd[k]);
+            key_tx[k] = make_text(root, "ktx", x, y, w, CELL, KL[i].w > 1 ? 11 : 14, 4 /*MiddleCenter*/, 1, KL[i].label);
             if (key_tx[k]) set_color(key_tx[k], 0.85f, 0.85f, 0.85f, 1);
         }
-        make_cap(root, MX, PAD_Y, MW, PAD_H, 0);
-        make_image(root, "padh", MX + 1, PAD_Y + PAD_H / 2, MW - 2, 1, 1, 1, 1, 0.10f);
-        make_image(root, "padv", MX + MW / 2, PAD_Y + 1, 1, PAD_H - 2, 1, 1, 1, 0.10f);
-        make_image(root, "dot", MX + MW / 2 - 4, PAD_Y + PAD_H / 2 - 4, 8, 8, 1, 1, 1, 0.95f);
-        dot_rt = tr_of(last_go);
+        if (inp_mode == 2) {  // компактно: кнопки мыши L и R в свободной клетке справа от C
+            float hw = (CELL - 2) / 2, x = kx + 3 * STEP, y = KY + 2 * STEP;
+            const struct { int idx; float x; const char *l; } MB[] = {{9, x, "L"}, {10, x + hw + 2, "R"}};
+            for (int i = 0; i < 2; i++) {
+                int k = MB[i].idx;
+                key_bg[k] = make_cap(root, MB[i].x, y, hw, CELL, &key_bd[k]);
+                key_tx[k] = make_text(root, "mtx", MB[i].x, y, hw, CELL, 10, 4, 1, MB[i].l);
+                if (key_tx[k]) set_color(key_tx[k], 0.85f, 0.85f, 0.85f, 1);
+            }
+        } else {  // мышь: кнопки L | M | R и поле движения
+            float bw = (MW - 4 * 2 - 12) / 2;
+            const struct { int idx; float x, w; const char *l; } MB[] = {
+                {9, MX, bw, "L"}, {11, MX + bw + 4, 12, ""}, {10, MX + bw + 4 + 12 + 4, bw, "R"}};
+            for (int i = 0; i < 3; i++) {
+                int k = MB[i].idx;
+                key_bg[k] = make_cap(root, MB[i].x, KY, MB[i].w, CELL, &key_bd[k]);
+                key_tx[k] = make_text(root, "mtx", MB[i].x, KY, MB[i].w, CELL, 12, 4, 1, MB[i].l);
+                if (key_tx[k]) set_color(key_tx[k], 0.85f, 0.85f, 0.85f, 1);
+            }
+            make_cap(root, MX, PAD_Y, MW, PAD_H, 0);
+            make_image(root, "padh", MX + 1, PAD_Y + PAD_H / 2, MW - 2, 1, 1, 1, 1, 0.10f);
+            make_image(root, "padv", MX + MW / 2, PAD_Y + 1, 1, PAD_H - 2, 1, 1, 1, 0.10f);
+            make_image(root, "dot", MX + MW / 2 - 4, PAD_Y + PAD_H / 2 - 4, 8, 8, 1, 1, 1, 0.95f);
+            dot_rt = tr_of(last_go);
+        }
     }
     hud_prev_keys = -1; hud_prev_state = -1; hud_prev_cs = 0xffffffff;
     hud_root = root;
@@ -308,6 +326,11 @@ static void hud_create(void) {
     logs("HUD created");
 }
 
+static void key_paint(int i, float a) {
+    set_color(key_bg[i], 0.06f + 0.88f * a, 0.06f + 0.88f * a, 0.06f + 0.88f * a, 0.85f + 0.15f * a);
+    if (key_bd[i]) set_color(key_bd[i], 1, 1, 1, 0.16f + 0.84f * a);
+    if (key_tx[i]) { float t = 0.85f - 0.81f * a; set_color(key_tx[i], t, t, t, 1); }
+}
 static float mouse_fx, mouse_fy;  // сглаженное положение точки
 static void hud_update(int keys, int mdx, int mdy) {
     if (!hud_alive) return;
@@ -333,21 +356,25 @@ static void hud_update(int keys, int mdx, int mdy) {
         else { set_color(hud_timer, 1, 1, 1, 1); set_text(hud_hint, "FINISHED"); }
         hud_prev_state = t_state;
     }
-    // клавиши: нажата — белая, отпущена — тёмная с тонкой рамкой
+    // клавиши: нажата — белая, отпущена — тёмная с тонкой рамкой (с затуханием — гаснет за ~0.25 с)
     if (keys != hud_prev_keys) {
         for (int i = 0; i < HK; i++) {
             if (!key_bg[i]) continue;
             int on = (keys >> i) & 1, was = hud_prev_keys >= 0 ? (hud_prev_keys >> i) & 1 : -1;
             if (on == was) continue;
-            if (on) {
-                set_color(key_bg[i], 0.94f, 0.94f, 0.94f, 1); if (key_bd[i]) set_color(key_bd[i], 1, 1, 1, 1);
-                if (key_tx[i]) set_color(key_tx[i], 0.04f, 0.04f, 0.04f, 1);
-            } else {
-                set_color(key_bg[i], 0.06f, 0.06f, 0.06f, 0.85f); if (key_bd[i]) set_color(key_bd[i], 1, 1, 1, 0.16f);
-                if (key_tx[i]) set_color(key_tx[i], 0.85f, 0.85f, 0.85f, 1);
-            }
+            if (on) { rel_t[i] = 0; key_paint(i, 1); }
+            else if (inp_fade && was == 1) rel_t[i] = now;
+            else key_paint(i, 0);
         }
         hud_prev_keys = keys;
+    }
+    if (tick && inp_fade) {
+        for (int i = 0; i < HK; i++) {
+            if (!rel_t[i] || !key_bg[i]) continue;
+            u64 dt = now - rel_t[i];
+            if (dt >= 260) { key_paint(i, 0); rel_t[i] = 0; }
+            else key_paint(i, 1.0f - (float)dt / 260.0f);
+        }
     }
     // мышь: точка отклоняется по движению и плавно возвращается в центр
     static int macc_x, macc_y;

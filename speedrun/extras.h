@@ -416,6 +416,45 @@ static void splits_frame(void) {
     hands_primed = 1;
 }
 
+// ---------- сплиты PB по категориям (pb.ini, секция splits.<категория>: n, 1="мс|предмет"…) ----------
+__declspec(dllimport) u32 WINAPI GetPrivateProfileStringA(const char *, const char *, const char *, char *, u32, const char *);
+#define MAXPBS 24
+static int pbs_n;
+static u32 pbs_ms[MAXPBS];
+static char pbs_name[MAXPBS][32];
+static void pbs_load(const char *cat) {
+    char sec[96]; wsprintfA(sec, "splits.%s", cat);
+    pbs_n = 0;
+    int n = (int)GetPrivateProfileIntA(sec, "n", 0, g_pb);
+    for (int i = 0; i < n && pbs_n < MAXPBS; i++) {
+        char k[8], v[80]; wsprintfA(k, "%d", i + 1);
+        GetPrivateProfileStringA(sec, k, "", v, sizeof v, g_pb);
+        char *q = v; u32 ms = 0;
+        while (*q >= '0' && *q <= '9') ms = ms * 10 + (u32)(*q++ - '0');
+        if (*q++ != '|') continue;
+        int j = 0; for (; q[j] && j < 31; j++) pbs_name[pbs_n][j] = q[j];
+        pbs_name[pbs_n][j] = 0;
+        pbs_ms[pbs_n++] = ms;
+    }
+}
+static void pbs_save(const char *cat) {
+    char sec[96], k[8], v[80]; wsprintfA(sec, "splits.%s", cat);
+    wsprintfA(v, "%d", nspl); WritePrivateProfileStringA(sec, "n", v, g_pb);
+    for (int i = 0; i < nspl; i++) { wsprintfA(k, "%d", i + 1); wsprintfA(v, "%u|%s", spl[i].ms, spl[i].name); WritePrivateProfileStringA(sec, k, v, g_pb); }
+}
+// разница сплита i с PB: k-е вхождение того же предмета (вазы бывают по несколько)
+static int pbs_delta(int i, int *d) {
+    int occ = 0;
+    for (int j = 0; j < i; j++) if (streq(spl[j].name, spl[i].name)) occ++;
+    for (int j = 0; j < pbs_n; j++)
+        if (streq(pbs_name[j], spl[i].name) && occ-- == 0) { *d = (int)spl[i].ms - (int)pbs_ms[j]; return 1; }
+    return 0;
+}
+static void fmt_delta(char *b, int d) {
+    u32 a = (u32)(d < 0 ? -d : d) / 10;
+    wsprintfA(b, "%c%u.%02u", d < 0 ? '-' : '+', a / 100, a % 100);
+}
+
 // ---------- экран RUN COMPLETE ----------
 static int attempts;
 static const char *DIFF[] = {"Easy", "Normal", "Hard", "Extreme", "Impossible", "Hollow"};  // PlayerPrefs Diff 0..5
@@ -449,6 +488,8 @@ static void run_complete(int ending) {
     char cat[64]; wsprintfA(cat, "v1.%d%s_%s_%s%s", ver, ext ? "_extras" : "", diff_name(diff), ENDING[ending & 3], glitches ? "_glitched" : "");
     int old_pb = (int)GetPrivateProfileIntA("pb", cat, 0, g_pb);
     int new_pb = !old_pb || (int)ms < old_pb;
+    pbs_load(cat);            // сплиты прошлого PB — для графика
+    if (new_pb) pbs_save(cat);
     if (new_pb) { char v[16]; wsprintfA(v, "%u", (u32)ms); WritePrivateProfileStringA("pb", cat, v, g_pb); }
 
     mods[0] = 0;
@@ -482,7 +523,9 @@ static void run_complete(int ending) {
     // ---- панель по центру: монохром ----
     float W = 640, P = 28;
     int srows = (nspl + 1) / 2;
-    float H = 262 + (nspl ? 40 + srows * 22 : 0) + 44;
+    int graph = cfg("finish", "graph", 1), ng = 0, gd[MAXSPL], gi[MAXSPL];
+    if (graph) for (int i = 0; i < nspl; i++) if (pbs_delta(i, &gd[ng])) gi[ng++] = i;
+    float H = 262 + (nspl ? 40 + srows * 22 : 0) + (ng ? 44 + ng * 20 : 0) + 44;
     float X = -W / 2, Y = -H / 2 - 20;  // левый верх относительно центра (y вниз)
     void *r = hud_root, *x;
 #define C 0.5f, 0.5f
@@ -541,6 +584,29 @@ static void run_complete(int ending) {
             txt_at(r, C, cx + 86, cy, cw - 94, 22, 15, 3, 0, spl[i].name);
         }
         yy += 40 + srows * 22;
+    }
+    // график разниц со сплитами прошлого PB: влево (зелёный) — быстрее, вправо (красный) — медленнее
+    if (ng) {
+        img_at(r, C, X + P, yy, W - 2 * P, 1, 1, 1, 1, 0.12f);
+        x = txt_at(r, C, X + P, yy + 12, 200, 16, 11, 3, 1, "VS PERSONAL BEST"); GREY(x);
+        x = txt_at(r, C, X + W - P - 240, yy + 12, 240, 16, 11, 5, 0, "left faster   right slower"); GREY(x);
+        float lw = 150, dw = 76, bx = X + P + lw, bw = W - 2 * P - lw - dw, c0 = bx + bw / 2, gy = yy + 36;
+        int maxd = 1000;
+        for (int k = 0; k < ng; k++) { int a = gd[k] < 0 ? -gd[k] : gd[k]; if (a > maxd) maxd = a; }
+        img_at(r, C, c0, gy, 1, ng * 20, 1, 1, 1, 0.30f);
+        for (int k = 0; k < ng; k++) {
+            float cy = gy + k * 20;
+            int d = gd[k], a = d < 0 ? -d : d;
+            float len = (bw / 2 - 6) * (float)a / (float)maxd;
+            if (len < 2) len = 2;
+            txt_at(r, C, X + P, cy, lw - 10, 20, 13, 3, 0, spl[gi[k]].name);
+            if (d < 0) img_at(r, C, c0 - len, cy + 5, len, 10, 0.40f, 0.86f, 0.48f, 0.95f);
+            else img_at(r, C, c0 + 1, cy + 5, len, 10, 0.95f, 0.42f, 0.36f, 0.95f);
+            fmt_delta(b, d);
+            x = txt_at(r, C, X + W - P - dw, cy, dw, 20, 13, 5, 1, b);
+            if (x) { if (d < 0) set_color(x, 0.55f, 0.92f, 0.6f, 1); else set_color(x, 1, 0.55f, 0.5f, 1); }
+        }
+        yy += 44 + ng * 20;
     }
     img_at(r, C, X + P, yy + 8, W - 2 * P, 1, 1, 1, 1, 0.12f);
     {

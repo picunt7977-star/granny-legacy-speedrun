@@ -120,9 +120,11 @@ static void stop_skip(void) {
     if (skipping) { skipping = 0; if (set_ts && get_ts && get_ts() > 1.0f) set_ts(1.0f); }
 }
 
+static void stats_begin(void);
 static void timer_start(void) {
     if (t_state != 0) return;
     t_state = 1; t_start = GetTickCount64(); logs("timer start");
+    stats_begin();
 }
 static void timer_reset(void) { t_state = 0; t_start = t_end = 0; run_final_ms = -1; }
 
@@ -130,6 +132,8 @@ static void timer_reset(void) { t_state = 0; t_start = t_end = 0; run_final_ms =
 #include "scan.h"
 #include "auto.h"
 #include "extras.h"
+#include "stats.h"
+#include "menu.h"
 static int prev_scan;
 
 static int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
@@ -145,6 +149,7 @@ static void hk_update(void *self, const void *mi) {
     if (self != last_days) {  // новая сцена — начался подъём с кровати
         last_days = self; wake_timer = 0.0f; skipped_this_wake = 0;
         if (!movenext_seen) wake_running = 1;
+        stats_end(1);  // прошлая попытка не закончилась ни R, ни побегом
         timer_reset();
         logs("wake start");
         if (!sc_running) { sc_pos = 0; hud_hint_locked = 0; }
@@ -152,6 +157,8 @@ static void hk_update(void *self, const void *mi) {
         hud_create();
         if (!au_stage) attempts++;
         extras_scene();
+        stats_scene();
+        menu_scene();
     }
     if (!movenext_seen && wake_running && get_dt) {  // запасной вариант без перехвата корутины
         wake_timer += get_dt();
@@ -161,6 +168,7 @@ static void hk_update(void *self, const void *mi) {
     if (pr && fn_restart) {
         logs("restart");
         skipping = 0; skipped_this_wake = 0; wake_running = 0;
+        stats_end(0);
         timer_reset();
         auto_cancel();
         apply_best_seed();
@@ -202,6 +210,8 @@ static void hk_update(void *self, const void *mi) {
     }
     hud_update(keys, mdx, mdy);
     extras_frame();
+    stats_frame();
+    menu_frame(f);
 
     orig_update(self, mi);
 }
@@ -222,6 +232,7 @@ static void escape_hit(int i) {
         t_state = 2; t_end = GetTickCount64();
         char b[64]; wsprintfA(b, "escape %d: %u ms", i, (u32)(t_end - t_start)); logs(b);
         run_complete(i);
+        stats_end(2);
     }
 }
 #define ESC_HOOK(i) static unsigned char hk_esc##i(void *s, const void *m) { escape_hit(i); return orig_esc[i](s, m); }
@@ -286,6 +297,7 @@ static u32 WINAPI init_thread(void *arg) {
     il2cpp_thread_attach(dom);
     hud_api_init(ga, dom);
     extras_init(ga);
+    menu_init(ga);
     void *img = il2cpp_assembly_get_image(asmb);
     scan_api_init(dom, (t_asm_open)il2cpp_domain_assembly_open, (t_asm_img)il2cpp_assembly_get_image, img);
     void *cDays = il2cpp_class_from_name(img, "", "Days");

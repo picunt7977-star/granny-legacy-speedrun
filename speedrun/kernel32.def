@@ -16,3 +16,4 @@ GetTickCount64
 GetLocalTime
 WritePrivateProfileStringA
 GetSystemDirectoryA
+GetPrivateProfileStringA
