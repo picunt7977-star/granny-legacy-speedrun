@@ -796,6 +796,9 @@ static void bright_scene(void) {
 }
 static int br_prev_keys;
 static void bright_keys(int focus) {  // [ и ] — темнее/светлее на 0.1 EV, сохраняется в speedrun.ini
+    static u64 next_brightness_poll;
+    if(frame_now<next_brightness_poll)return;
+    next_brightness_poll=frame_now+4;
     int kd = opt_kd, ku = opt_ku;
     int k = focus ? ((GetAsyncKeyState(kd) & 0x8000) ? 1 : 0) | ((GetAsyncKeyState(ku) & 0x8000) ? 2 : 0) : 0;
     int press = k & ~br_prev_keys; br_prev_keys = k;

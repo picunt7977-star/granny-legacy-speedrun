@@ -222,7 +222,10 @@ static void dock_frame(int focus){
         if(minute!=last_minute){char b[16];wsprintfA(b,"%02u:%02u",tm.h,tm.mi);set_text(clock_text,b);last_minute=minute;}
     }
     if(!media_on)return;
-    if(visible==1 && focus){
+    static u64 next_keys;
+    if(visible!=1 || !focus)media_keys=0;
+    else if(now>=next_keys){
+        next_keys=now+4;
         int down=0;
         for(int i=0;i<3;i++)if(GetAsyncKeyState(0x75+i)&0x8000)down|=1<<i;
         int tap=down & ~media_keys;media_keys=down;
@@ -231,7 +234,7 @@ static void dock_frame(int focus){
             HANDLE h=CreateFileA(media_cmd,0x40000000,0,0,2,0x80,0);
             if(h!=(HANDLE)-1){WriteFile(h,&c,1,&n,0);CloseHandle(h);}
         }
-    }else media_keys=0;
+    }
     if(now<next_media){animate_track(now);return;}
     next_media=now+16;
     if(!shared&&!dock_map()){next_media=now+1500;return;}

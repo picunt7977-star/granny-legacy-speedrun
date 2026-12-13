@@ -3,10 +3,11 @@ static const int route_vals[]={0,1,2,3,4};
 static const char *const route_names[]={"Auto","Door","Car","Sewer","Robot"};
 typedef struct {
     char key[96],route[16],item[MAXSPL][32];
-    int total,category,n,time[MAXSPL],best;
+    int total,category,n,time[MAXSPL],best,gold[MAXSPL+1],sum;
 } Pace;
 static Pace pace_slots[16],*pace;
 static int pace_count,pace_target,pace_visible,pace_full,pace_rows;
+static int segments_mode,segments_key;
 static int pace_show,pace_focus,pace_button;
 static u64 pace_key_at;
 static void *pace_root,*pace_label,*pace_goal,*pace_next,*pace_info,*pace_bar,*pace_tile;
@@ -47,6 +48,14 @@ static void pace_load(void){
         pace->item[i][j]=0;pace->time[i]=t;
     }
     pace->n=n;
+    pace->sum=0;
+    for(int i=0;i<=n;i++){
+        char idx[12];wsprintfA(idx,"g%d",i);
+        int part=(i<n?pace->time[i]:pace->total)-(i?pace->time[i-1]:0);
+        int g=GetPrivateProfileIntA(key,idx,part,path);
+        pace->gold[i]=(g>=0 && g<=part)?g:part;
+        pace->sum+=pace->gold[i];
+    }
 }
 static int pace_match(int n){
     if(!pace||!pace->n||n>pace->n)return 0;
@@ -77,21 +86,29 @@ static void pace_build(void){
 }
 static void pace_draw(int n){
     if(!pace_root)return;
-    int match=pace_match(n),rows=pace_focus?0:(n>6?6:n);
+    int matched=0;
+    while(matched<n && matched<pace->n && streq(spl[matched].name,pace->item[matched]))matched++;
+    int match=pace_match(0) && matched==n,rows=pace_focus?0:(n>6?6:n);
     char b[128],t[32],ref[32];
     wsprintfA(b,"%s   %d/%d",pace->route,n,pace->n);
     set_text(pace_label,pace->n?b:"Splits");
-    if(pace->total){fmt_time(ref,pace->total);wsprintfA(b,"Seed best   %s",ref);}
+    if(segments_mode && pace->n){fmt_time(ref,pace->sum);wsprintfA(b,"SoB   %s",ref);}
+    else if(pace->total){fmt_time(ref,pace->total);wsprintfA(b,"Seed best   %s",ref);}
     else wsprintfA(b,"Session   %d / %d",pace_finished,pace_started);
     set_text(pace_goal,b);
     set_v2(m_size,pace_bar,match?252.f*n/pace->n:0,2);
     if(match){
-        fmt_time(t,n<pace->n?pace->time[n]:pace->total);
+        fmt_time(t,segments_mode?pace->gold[n]:n<pace->n?pace->time[n]:pace->total);
         wsprintfA(b,"Next    %s    %s",n<pace->n?pace->item[n]:"Finish",t);
     }else if(pace->n)wsprintfA(b,"Route changed");
     else wsprintfA(b,"No saved route yet");
     set_text(pace_next,b);
-    if(match && n){
+    if(segments_mode && match){
+        int remaining=0;
+        for(int i=n;i<=pace->n;i++)remaining+=pace->gold[i];
+        fmt_time(t,remaining+(n?spl[n-1].ms:0));
+        wsprintfA(b,"Segments    Best possible   %s",t);
+    }else if(match && n){
         int eta=pace->total+(int)spl[n-1].ms-pace->time[n-1];
         fmt_time(t,eta);fmt_time(ref,pace->category?pace->category:pace->total);
         wsprintfA(b,"Pace  %s      %s  %s",t,pace->category?"PB":"Ref",ref);
@@ -100,12 +117,15 @@ static void pace_draw(int n){
     set_text(pace_info,b);
     for(int r=0;r<rows;r++){
         int i=n-1-r;
-        fmt_time(t,spl[i].ms);
+        int elapsed=(int)spl[i].ms;
+        if(segments_mode && i)elapsed-=(int)spl[i-1].ms;
+        fmt_time(t,elapsed);
         set_text(pace_name[r],spl[i].name);set_text(pace_time[r],t);
-        if(pace_match(i+1)){
-            int d=(int)spl[i].ms-pace->time[i];
+        if(i<matched){
+            int d=elapsed-(segments_mode?pace->gold[i]:pace->time[i]);
             unsigned a=(d<0?-d:d)+5;
-            wsprintfA(b,"%c%u.%02u",d<0?'-':'+',a/1000,(a/10)%100);
+            if(segments_mode && d<0)wsprintfA(b,"GOLD");
+            else wsprintfA(b,"%c%u.%02u",d<0?'-':'+',a/1000,(a/10)%100);
         }else wsprintfA(b,"--");
         set_text(pace_diff[r],b);
         float shade=r==0?1.f:.74f;
@@ -130,6 +150,9 @@ static void pace_frame(int focus){
         int k=focus && (GetAsyncKeyState(0x73)&0x8000);
         if(k&&!pace_button){pace_focus=!pace_focus;pace_draw(nspl);}
         pace_button=k;
+        int seg=focus && (GetAsyncKeyState(0x72)&0x8000);
+        if(seg&&!segments_key){segments_mode=!segments_mode;pace_draw(nspl);}
+        segments_key=seg;
     }
     if(pace_flash){
         static u64 next;
@@ -153,7 +176,17 @@ static void pace_finish(int ending,int ms,int pb){
         if(!streq(p->key+under+1,"Auto")&&!streq(p->key+under+1,exit))continue;
         if(!p->best||ms<p->best)p->best=ms;
         if(streq(p->route,exit) && (!p->category||ms<p->category))p->category=ms;
-        if(!nspl || (p->total && ms>=p->total))continue;
+        if(!nspl || spl[nspl-1].ms>(u32)ms)continue;
+        int same=streq(p->route,exit) && p->n==nspl;
+        for(int j=0;same && j<nspl;j++)same=streq(p->item[j],spl[j].name);
+        if(!same && p->total && ms>=p->total)continue;
+        p->sum=0;
+        for(int j=0;j<=nspl;j++){
+            int part=(j==nspl?ms:(int)spl[j].ms)-(j?(int)spl[j-1].ms:0);
+            if(!same || part<p->gold[j])p->gold[j]=part;
+            p->sum+=p->gold[j];
+        }
+        if(p->total && ms>=p->total)continue;
         p->category=pb;
         wsprintfA(p->route,"%s",exit);p->total=ms;p->n=nspl;
         for(int j=0;j<nspl;j++){

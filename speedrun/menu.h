@@ -205,6 +205,9 @@ static void mn_show(int on) {
 static void menu_scene(void) { mn_built = 0; mn_open = 0; mn_ngo = 0; }
 
 static void menu_frame(int f) {
+    static u64 next_menu_poll;
+    if(f && frame_now<next_menu_poll)return;
+    next_menu_poll=frame_now+4;
     // клавиши: Insert, ↑ ↓ ← → Enter (с автоповтором при удержании)
     static const int vk[6] = {0x2D, 0x26, 0x28, 0x25, 0x27, 0x0D};
     int k = 0;

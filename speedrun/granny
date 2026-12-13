@@ -4,6 +4,7 @@
 #   GRANNY_NOMOD=1    — без мода
 #   GRANNY_NOFPS=1    — без счётчика FPS
 #   GRANNY_NOBRIGHT=1 — без осветления
+if [ "$1" = "--report" ]; then exec python3 "$HOME/Games/granny-legacy/tools/speedrun/pace.py" "$HOME/Games/granny-legacy/Granny_Legacy" --report; fi
 # granny -tas / --tas / tas — запуск ТАС (отдельно от спидран-мода), то же что granny-tas
 case "$1" in -tas|--tas|tas) shift; exec "$HOME/.local/bin/granny-tas" "$@" ;; esac
 GAME="$HOME/Games/granny-legacy/Granny_Legacy"
