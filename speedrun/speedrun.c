@@ -69,7 +69,7 @@ typedef void *(*t_nested)(void *, void **);
 typedef const char *(*t_class_name)(void *);
 typedef void *(*t_icall)(const char *);
 typedef void *(*t_string_new)(const char *);
-typedef void *(*t_gchandle_new)(void *, int);
+typedef u32 (*t_gchandle_new)(void *, int);
 
 typedef void (*t_update)(void *, const void *);
 typedef unsigned char (*t_movenext)(void *, const void *);
@@ -99,7 +99,34 @@ static volatile int wake_running, skipping, skipped_this_wake;
 static int prev_restart, prev_skip;
 
 // таймер рана: 0 — ждём подъёма, 1 — идёт, 2 — побег (остановлен)
-static int t_state;
+static int t_state, attempts,pace_started,pace_finished;
+static u64 frame_now;
+__declspec(dllimport) BOOL WINAPI QueryPerformanceCounter(u64 *);
+__declspec(dllimport) BOOL WINAPI QueryPerformanceFrequency(u64 *);
+static u64 perf_freq,perf_last,perf_max,perf_sum;
+static u32 perf_n,perf_slow;
+static void perf_sample(int valid){
+    if(!valid || !perf_freq){perf_last=0;return;}
+    u64 t;
+    if(!QueryPerformanceCounter(&t))return;
+    if(perf_last && t>perf_last){
+        u64 dt=t-perf_last;
+        perf_sum+=dt;perf_n++;
+        if(dt>perf_max)perf_max=dt;
+        if(dt*700>perf_freq)perf_slow++;
+    }
+    perf_last=t;
+}
+static void perf_report(void){
+    if(perf_n && perf_sum){
+        char b[160];
+        u32 worst=(u32)(perf_max*1000*1000/perf_freq);
+        wsprintfA(b,"perf: avg=%u fps, worst=%u.%03u ms, below 700=%u/%u frames",
+            (u32)(perf_freq*perf_n/perf_sum),worst/1000,worst%1000,perf_slow,perf_n);
+        logs(b);
+    }
+    perf_last=perf_max=perf_sum=perf_n=perf_slow=0;
+}
 static u64 t_start, t_end;
 static int run_final_ms = -1;      // итоговое время рана (с таймера игры), -1 — нет
 static int (*run_ms_src)(void);     // текущее время рана с таймера игры (extras.h), -1 — недоступно
@@ -124,6 +151,7 @@ static void stats_begin(void);
 static void timer_start(void) {
     if (t_state != 0) return;
     t_state = 1; t_start = GetTickCount64(); logs("timer start");
+    pace_started++;
     stats_begin();
 }
 static void timer_reset(void) { t_state = 0; t_start = t_end = 0; run_final_ms = -1; }
@@ -131,8 +159,13 @@ static void timer_reset(void) { t_state = 0; t_start = t_end = 0; run_final_ms =
 #include "hud.h"
 #include "scan.h"
 #include "auto.h"
+static int cm_mode;
+static void *swap_method(void *, void *, const char *);
+static void custom_modes_prepare_restart(void);
 #include "extras.h"
+#include "custom-modes.h"
 #include "stats.h"
+#include "floor-glow.h"
 #include "menu.h"
 static int prev_scan;
 
@@ -140,25 +173,34 @@ static int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v;
 
 // Days.Update — каждый кадр на главном потоке
 static void hk_update(void *self, const void *mi) {
+    frame_now=GetTickCount64();
     int f = focused();
+    perf_sample(f && self==last_days && t_state==1 && !sc_running && !au_stage && !mn_open);
     int dr = f && (GetAsyncKeyState(k_restart) & 0x8000);
     int ds = f && (GetAsyncKeyState(k_skip) & 0x8000);
     int pr = dr && !prev_restart, ps = ds && !prev_skip;
     prev_restart = dr; prev_skip = ds;
 
     if (self != last_days) {  // новая сцена — начался подъём с кровати
+        perf_report();
+        stats_end(1);
+        skin_clear();
+        gc_scene_reset();
+        gc_scene_keep(self);  // Days не должен переиспользоваться GC до следующей сцены
         last_days = self; wake_timer = 0.0f; skipped_this_wake = 0;
         if (!movenext_seen) wake_running = 1;
-        stats_end(1);  // прошлая попытка не закончилась ни R, ни побегом
         timer_reset();
         logs("wake start");
         if (!sc_running) { sc_pos = 0; hud_hint_locked = 0; }
         au_shown = -1;
         hud_create();
         if (!au_stage) attempts++;
+        custom_modes_scene();
         extras_scene();
+        floor_glow_scene();
         stats_scene();
         menu_scene();
+        frame_now=GetTickCount64();
     }
     if (!movenext_seen && wake_running && get_dt) {  // запасной вариант без перехвата корутины
         wake_timer += get_dt();
@@ -166,12 +208,14 @@ static void hk_update(void *self, const void *mi) {
     }
 
     if (pr && fn_restart) {
+        perf_report();
         logs("restart");
         skipping = 0; skipped_this_wake = 0; wake_running = 0;
         stats_end(0);
         timer_reset();
         auto_cancel();
         apply_best_seed();
+        custom_modes_prepare_restart();
         fn_restart(0, mi_restart);  // Time.timeScale=1, LoadScene("Scene")
         return;                     // сцена перезагрузится, старый Update дальше не нужен
     }
@@ -199,9 +243,9 @@ static void hk_update(void *self, const void *mi) {
 
     // клавиши и мышь для HUD
     int keys = 0, mdx = 0, mdy = 0;
-    if (f) {
-        for (int i = 0; i < NKEYS; i++) if (GetAsyncKeyState(show_vk[i]) & 0x8000) keys |= 1 << i;
-        if (m_get_axis && s_mouse_x) {
+    if (f && hud_alive && inp_mode) {
+        for (int i = 0; i < NKEYS; i++) if (show_vk[i]==k_skip ? ds : (GetAsyncKeyState(show_vk[i]) & 0x8000)) keys |= 1 << i;
+        if (dot_rt && m_get_axis && s_mouse_x && s_mouse_y) {
             void *ax[1] = {s_mouse_x}, *ay[1] = {s_mouse_y};
             void *rx = inv(m_get_axis, 0, ax), *ry = inv(m_get_axis, 0, ay);
             if (rx) mdx = clampi((int)(*(float *)((char *)rx + 0x10) * 100.0f), -2000, 2000);
@@ -209,7 +253,9 @@ static void hk_update(void *self, const void *mi) {
         }
     }
     hud_update(keys, mdx, mdy);
-    extras_frame();
+    custom_modes_frame();
+    extras_frame(f);
+    floor_glow_frame();
     stats_frame();
     menu_frame(f);
 
@@ -229,7 +275,7 @@ static unsigned char hk_movenext(void *self, const void *mi) {
 static t_movenext orig_esc[4];
 static void escape_hit(int i) {
     if (t_state == 1) {
-        t_state = 2; t_end = GetTickCount64();
+        t_state = 2; t_end = GetTickCount64(); perf_report();
         char b[64]; wsprintfA(b, "escape %d: %u ms", i, (u32)(t_end - t_start)); logs(b);
         run_complete(i);
         stats_end(2);
@@ -295,11 +341,15 @@ static u32 WINAPI init_thread(void *arg) {
     }
     if (!asmb) { logs("ERR: Assembly-CSharp not found"); return 0; }
     il2cpp_thread_attach(dom);
+    QueryPerformanceFrequency(&perf_freq);
     hud_api_init(ga, dom);
+    skin_init(ga,dom);
     extras_init(ga);
     menu_init(ga);
     void *img = il2cpp_assembly_get_image(asmb);
     scan_api_init(dom, (t_asm_open)il2cpp_domain_assembly_open, (t_asm_img)il2cpp_assembly_get_image, img);
+    floor_glow_init(ga, dom, img);
+    custom_modes_init(ga, dom, img);
     void *cDays = il2cpp_class_from_name(img, "", "Days");
     void *cPaused = il2cpp_class_from_name(img, "", "Paused");
     void *cEsc = il2cpp_class_from_name(img, "", "Escapes");

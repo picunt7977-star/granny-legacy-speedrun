@@ -15,7 +15,45 @@ typedef void *(*t_meth)(void *, const char *, int);
 static t_obj_new h_obj_new;
 static t_invoke h_invoke;
 static t_get_type h_class_type;
-static t_type_obj h_type_obj;
+static t_type_obj h_type_obj_raw;
+
+// Статические переменные нашей DLL не являются корнями GC IL2CPP.
+// Держим сохранённые managed-объекты через GCHandle: типы и шрифт — всю игру,
+// компоненты и объекты сцены — до появления нового Days.
+static t_gchandle_new h_gc_new;
+static void (*h_gc_free)(u32);
+typedef struct { void *obj; u32 handle; } GCRef;
+static void *scene_index[8192];
+static GCRef gc_scene[4096], gc_permanent[64];
+static int gc_nscene, gc_npermanent;
+static void *gc_keep(void *obj, GCRef *refs, int *count, int capacity) {
+    if (!obj || !h_gc_new || !h_gc_free) return 0;
+    unsigned ix=0;
+    if(refs==gc_scene){
+        ix=(unsigned)(((u64)obj>>4)*2654435761u >> 19)&8191;
+        while(scene_index[ix]){
+            if(scene_index[ix]==obj)return obj;
+            ix=(ix+1)&8191;
+        }
+    } else for (int i = 0; i < *count; i++) if (refs[i].obj == obj) return obj;
+    if (*count == capacity) { logs("GC: reference pool full"); return 0; }
+    u32 handle = h_gc_new(obj, 1);
+    if (!handle) return 0;
+    if(refs==gc_scene)scene_index[ix]=obj;
+    refs[*count].obj = obj; refs[*count].handle = handle; (*count)++;
+    return obj;
+}
+static void *gc_scene_keep(void *obj) { return gc_keep(obj, gc_scene, &gc_nscene, 4096); }
+static void *gc_permanent_keep(void *obj) { return gc_keep(obj, gc_permanent, &gc_npermanent, 64); }
+static void gc_scene_reset(void) {
+    for (int i = 0; i < gc_nscene; i++) {
+        h_gc_free(gc_scene[i].handle);
+        gc_scene[i].obj = 0; gc_scene[i].handle = 0;
+    }
+    for(int i=0;i<8192;i++)((volatile void *volatile *)scene_index)[i]=0;
+    gc_nscene = 0;
+}
+static void *h_type_obj(void *type) { return gc_permanent_keep(h_type_obj_raw(type)); }
 static t_str_new h_str;
 static t_cls_name h_cls;
 static t_meth h_meth;
@@ -67,13 +105,15 @@ static void hud_api_init(void *ga, void *dom) {
     h_obj_new = (t_obj_new)GetProcAddress(ga, "il2cpp_object_new");
     h_invoke = (t_invoke)GetProcAddress(ga, "il2cpp_runtime_invoke");
     h_class_type = (t_get_type)GetProcAddress(ga, "il2cpp_class_get_type");
-    h_type_obj = (t_type_obj)GetProcAddress(ga, "il2cpp_type_get_object");
+    h_type_obj_raw = (t_type_obj)GetProcAddress(ga, "il2cpp_type_get_object");
+    h_gc_new = (t_gchandle_new)GetProcAddress(ga, "il2cpp_gchandle_new");
+    h_gc_free = (void (*)(u32))GetProcAddress(ga, "il2cpp_gchandle_free");
     h_str = (t_str_new)GetProcAddress(ga, "il2cpp_string_new");
     h_cls = (t_cls_name)GetProcAddress(ga, "il2cpp_class_from_name");
     h_meth = (t_meth)GetProcAddress(ga, "il2cpp_class_get_method_from_name");
     t_asm_open ao = (t_asm_open)GetProcAddress(ga, "il2cpp_domain_assembly_open");
     t_asm_img ai = (t_asm_img)GetProcAddress(ga, "il2cpp_assembly_get_image");
-    if (!h_obj_new || !h_invoke || !h_class_type || !h_type_obj || !h_str || !ao) { logs("HUD: no il2cpp api"); return; }
+    if (!h_obj_new || !h_invoke || !h_class_type || !h_type_obj_raw || !h_gc_new || !h_gc_free || !h_str || !ao) { logs("HUD: no il2cpp api"); return; }
 
     c_GameObject = find_cls(dom, ao, ai, "UnityEngine.CoreModule", "UnityEngine", "GameObject");
     void *c_Transform = find_cls(dom, ao, ai, "UnityEngine.CoreModule", "UnityEngine", "Transform");
@@ -136,13 +176,14 @@ static void hud_api_init(void *ga, void *dom) {
 
 // ---------- примитивы ----------
 static void *new_go(const char *name) {
-    void *go = h_obj_new(c_GameObject);
+    void *go = gc_scene_keep(h_obj_new(c_GameObject));
+    if (!go) return 0;
     void *a[1] = {h_str(name)};
     inv(m_go_ctor, go, a);
     return go;
 }
-static void *add_comp(void *go, void *type) { void *a[1] = {type}; return inv(m_add_comp, go, a); }
-static void *tr_of(void *go) { return inv(m_go_transform, go, 0); }
+static void *add_comp(void *go, void *type) { void *a[1] = {type}; return gc_scene_keep(inv(m_add_comp, go, a)); }
+static void *tr_of(void *go) { return gc_scene_keep(inv(m_go_transform, go, 0)); }
 static void set_parent(void *child_go, void *parent_go) {
     unsigned char f = 0;
     void *a[2] = {tr_of(parent_go), &f};
@@ -164,6 +205,7 @@ static void place(void *go, float x, float y, float w, float h) {
     set_v2(m_size, rt, w, h);
 }
 
+#include "skin.h"
 static void *make_image(void *parent, const char *name, float x, float y, float w, float h, float r, float g, float b, float a) {
     void *go = new_go(name);
     last_go = go;
@@ -203,6 +245,7 @@ static void load_font(void) {
         void *a[2] = {h_str("Arial"), &sz};
         g_font = inv(m_os_font, 0, a);
     }
+    g_font = gc_permanent_keep(g_font);
     logs(g_font ? "HUD: font ok" : "HUD: font NOT found");
 }
 
@@ -218,9 +261,9 @@ static void place_at(void *go, float ax, float ay, float x, float y, float w, fl
 }
 // «клавиша»: рамка 1px + заливка; возвращает заливку, рамку кладёт в *bd
 static void *make_cap(void *parent, float x, float y, float w, float h, void **bd) {
-    void *b = make_image(parent, "bd", x, y, w, h, 1, 1, 1, 0.16f);
-    void *f = make_image(parent, "fl", x + 1, y + 1, w - 2, h - 2, 0.06f, 0.06f, 0.06f, 0.85f);
-    if (bd) *bd = b;
+    void *f = make_image(parent,"key",x,y,w,h,.145f,.145f,.145f,.91f);
+    round_img(f,1);
+    if(bd)*bd=0;
     return f;
 }
 
@@ -229,12 +272,14 @@ static const struct { int idx; float col, row, w; const char *label; } KL[] = {
     {0, 1, 0, 1, "W"}, {1, 0, 1, 1, "A"}, {2, 1, 1, 1, "S"}, {3, 2, 1, 1, "D"},
     {7, 3, 0, 1, "E"}, {8, 3, 1, 1, "F"}, {4, 0, 2, 2, "SHIFT"}, {5, 2, 2, 1, "C"}, {6, 0, 3, 4, "SPACE"},
 };
-#define CELL 32.0f
-#define STEP 38.0f
-#define CARD_W 300.0f
+#define PANEL .032f,.032f,.032f,.83f
+#define ACCENT 1.f,1.f,1.f
+#define CELL 27.0f
+#define STEP 32.0f
+#define CARD_W 242.0f
 #define CARD_X (-14.0f - CARD_W)      // левый край карточек от правого края экрана
 #define CARD_Y 14.0f
-#define TIMER_H 106.0f
+#define TIMER_H 83.0f
 #define INPUT_Y (CARD_Y + TIMER_H + 8)
 #define KX (CARD_X + 14)
 #define KY (INPUT_Y + 14)
@@ -243,13 +288,21 @@ static const struct { int idx; float col, row, w; const char *label; } KL[] = {
 #define PAD_Y (KY + STEP)
 #define PAD_H (4 * STEP - 6 - STEP)
 
-static void *key_bd[HK], *hud_timer_sh, *hud_caption;
+static void *key_bd[HK], *hud_caption;
 static int inp_mode = 1, inp_fade = 1;  // [hud] input: 1 — полный, 2 — компактный, 0 — нет; fade — затухание отпущенных клавиш
-static u64 rel_t[HK];
+static u64 rel_t[HK],intro_at;
+static void *hud_intro;
+static unsigned release_mask;
 
+static float mouse_fx, mouse_fy;
+static int macc_x, macc_y;
 static void hud_create(void) {
+    mouse_fx = mouse_fy = 0;
+    macc_x = macc_y = 0;
     hud_alive = 0;
+    release_mask=0;hud_intro=0;
     if (!hud_ok) return;
+    skin_prepare();
     load_font();
     void *root = new_go("SpeedrunHUD");
     hud_root = 0;
@@ -268,15 +321,18 @@ static void hud_create(void) {
     for (int i = 0; i < HK; i++) key_bg[i] = key_bd[i] = key_tx[i] = 0;
 
     // карточка таймера
-    make_image(root, "card", CARD_X, CARD_Y, CARD_W, TIMER_H, 0, 0, 0, 0.62f);
-    make_image(root, "line", CARD_X, CARD_Y, CARD_W, 1, 1, 1, 1, 0.10f);
-    hud_timer_sh = make_text(root, "timer_sh", CARD_X + 16 + 1, CARD_Y + 8 + 2, CARD_W - 32, 56, 46, 5 /*MiddleRight*/, 1, "00:00.000");
-    if (hud_timer_sh) set_color(hud_timer_sh, 0, 0, 0, 0.55f);
-    hud_timer = make_text(root, "timer", CARD_X + 16, CARD_Y + 8, CARD_W - 32, 56, 46, 5, 1, "00:00.000");
-    hud_caption = make_text(root, "caption", CARD_X + 16, CARD_Y + 66, CARD_W - 32, 16, 12, 5, 0, "");
-    if (hud_caption) set_color(hud_caption, 0.62f, 0.62f, 0.62f, 1);
-    hud_hint = make_text(root, "hint", CARD_X + 16, CARD_Y + 84, CARD_W - 32, 16, 12, 5, 0, "");
-    if (hud_hint) set_color(hud_hint, 0.62f, 0.62f, 0.62f, 1);
+    round_img(make_image(root,"timer panel",CARD_X,CARD_Y,CARD_W,TIMER_H,PANEL),0);
+    hud_caption=make_text(root,"category",CARD_X+13,CARD_Y+6,CARD_W-26,15,11,3,0,"");
+    if(hud_caption)set_color(hud_caption,ACCENT,1);
+    // Keep frequent timer geometry rebuilds off the static canvas.
+    void *layer=new_go("LiveTime");
+    if(layer && add_comp(layer,ty_Canvas)){
+        set_parent(layer,root);
+        place(layer,CARD_X,CARD_Y,CARD_W,TIMER_H);
+        hud_timer=make_text(layer,"time",12-CARD_W,19,CARD_W-24,42,34,3,1,"00:00.000");
+    }else hud_timer=make_text(root,"time",CARD_X+12,CARD_Y+19,CARD_W-24,42,34,3,1,"00:00.000");
+    hud_hint=make_text(root,"status",CARD_X+14,CARD_Y+59,CARD_W-28,18,11,3,0,"");
+    if(hud_hint)set_color(hud_hint,.73f,.73f,.73f,1);
 
     // карточка ввода: клавиши (+ мышь)
     inp_mode = cfg("hud", "input", 1); inp_fade = cfg("hud", "fade", 1);
@@ -286,7 +342,7 @@ static void hud_create(void) {
         float cw = inp_mode == 2 ? 4 * STEP - 6 + 28 : CARD_W;
         float cx = CARD_X + CARD_W - cw;   // карточка прижата к правому краю
         float kx = cx + 14;
-        make_image(root, "card", cx, INPUT_Y, cw, 4 * STEP - 6 + 28, 0, 0, 0, 0.62f);
+        round_img(make_image(root, "card", cx, INPUT_Y, cw, 4 * STEP - 6 + 28, PANEL),0);
         for (int i = 0; i < (int)(sizeof KL / sizeof KL[0]); i++) {
             float x = kx + KL[i].col * STEP, y = KY + KL[i].row * STEP, w = KL[i].w * STEP - (STEP - CELL);
             int k = KL[i].idx;
@@ -316,44 +372,52 @@ static void hud_create(void) {
             make_cap(root, MX, PAD_Y, MW, PAD_H, 0);
             make_image(root, "padh", MX + 1, PAD_Y + PAD_H / 2, MW - 2, 1, 1, 1, 1, 0.10f);
             make_image(root, "padv", MX + MW / 2, PAD_Y + 1, 1, PAD_H - 2, 1, 1, 1, 0.10f);
-            make_image(root, "dot", MX + MW / 2 - 4, PAD_Y + PAD_H / 2 - 4, 8, 8, 1, 1, 1, 0.95f);
+            make_image(root, "dot", MX + MW / 2 - 4, PAD_Y + PAD_H / 2 - 4, 8, 8, ACCENT, 0.95f);
             dot_rt = tr_of(last_go);
         }
     }
     hud_prev_keys = -1; hud_prev_state = -1; hud_prev_cs = 0xffffffff;
     hud_root = root;
+    hud_intro=skin_group?add_comp(root,skin_group):0;
+    intro_at=GetTickCount64();
     hud_alive = 1;
     logs("HUD created");
 }
 
 static void key_paint(int i, float a) {
-    set_color(key_bg[i], 0.06f + 0.88f * a, 0.06f + 0.88f * a, 0.06f + 0.88f * a, 0.85f + 0.15f * a);
-    if (key_bd[i]) set_color(key_bd[i], 1, 1, 1, 0.16f + 0.84f * a);
+    float grey=.145f+.855f*a; set_color(key_bg[i],grey,grey,grey,.91f+.09f*a);
+
     if (key_tx[i]) { float t = 0.85f - 0.81f * a; set_color(key_tx[i], t, t, t, 1); }
 }
-static float mouse_fx, mouse_fy;  // сглаженное положение точки
+
 static void hud_update(int keys, int mdx, int mdy) {
     if (!hud_alive) return;
     // таймер: время берём с родного таймера игры (как слева сверху), иначе — свой отсчёт
-    u64 now = GetTickCount64();
+    u64 now = frame_now;
     // текст/точку мыши обновляем не чаще ~60 раз в секунду: на 200+ FPS каждое обновление = пересборка Canvas и мусор для GC
     static u64 hud_last;
-    int tick = now - hud_last >= 16 || t_state != hud_prev_state;
+    int tick = now - hud_last >= 16 || (!hud_hint_locked && t_state != hud_prev_state);
     if (tick) hud_last = now;
+    if(tick && hud_intro){
+        float a=ease_out(now-intro_at,210);
+        fade_group(hud_intro,.18f+.82f*a);
+        if(a>=1)hud_intro=0;
+    }
     int g = (tick && t_state == 1 && run_ms_src) ? run_ms_src() : -1;
     u64 ms = t_state == 1 ? (g >= 0 ? (u64)g : now - t_start) : t_state == 2 ? (run_final_ms >= 0 ? (u64)run_final_ms : t_end - t_start) : 0;
     u32 ims = (u32)ms;
     if (tick && (ims != hud_prev_cs || t_state != hud_prev_state)) {
         char b[32];
         wsprintfA(b, "%02u:%02u.%03u", ims / 60000, (ims / 1000) % 60, ims % 1000);
-        set_text(hud_timer, b);
-        if (hud_timer_sh) set_text(hud_timer_sh, b);
+        void *args[1] = {h_str(b)};
+        inv(m_set_text, hud_timer, args);
+
         hud_prev_cs = ims;
     }
     if (t_state != hud_prev_state && !hud_hint_locked) {
-        if (t_state == 0) { set_color(hud_timer, 0.55f, 0.55f, 0.55f, 1); set_text(hud_hint, "SPACE  skip wake-up      R  restart"); }
-        else if (t_state == 1) { set_color(hud_timer, 1, 1, 1, 1); set_text(hud_hint, ""); }
-        else { set_color(hud_timer, 1, 1, 1, 1); set_text(hud_hint, "FINISHED"); }
+        if (t_state == 0) { set_color(hud_timer, .85f,.85f,.85f,1); set_text(hud_hint, "Space  ·  Skip       R  ·  Restart"); }
+        else if (t_state == 1) { char label[48]; wsprintfA(label,"Attempt  #%d     ·     %d finished",pace_started,pace_finished); set_color(hud_timer,1,1,1,1); set_text(hud_hint,label); }
+        else { set_color(hud_timer, ACCENT, 1); set_text(hud_hint, "Finished"); }
         hud_prev_state = t_state;
     }
     // клавиши: нажата — белая, отпущена — тёмная с тонкой рамкой (с затуханием — гаснет за ~0.25 с)
@@ -362,22 +426,23 @@ static void hud_update(int keys, int mdx, int mdy) {
             if (!key_bg[i]) continue;
             int on = (keys >> i) & 1, was = hud_prev_keys >= 0 ? (hud_prev_keys >> i) & 1 : -1;
             if (on == was) continue;
-            if (on) { rel_t[i] = 0; key_paint(i, 1); }
-            else if (inp_fade && was == 1) rel_t[i] = now;
+            if (on) { release_mask&=~(1u<<i); rel_t[i] = 0; key_paint(i, 1); }
+            else if (inp_fade && was == 1) { rel_t[i]=now; release_mask|=1u<<i; }
             else key_paint(i, 0);
         }
         hud_prev_keys = keys;
     }
-    if (tick && inp_fade) {
+    if (tick && release_mask) {
         for (int i = 0; i < HK; i++) {
-            if (!rel_t[i] || !key_bg[i]) continue;
+            if (!(release_mask&(1u<<i)) || !key_bg[i]) continue;
             u64 dt = now - rel_t[i];
-            if (dt >= 260) { key_paint(i, 0); rel_t[i] = 0; }
-            else key_paint(i, 1.0f - (float)dt / 260.0f);
+            if(dt>=240){ key_paint(i,0);release_mask&=~(1u<<i);rel_t[i]=0; }
+            else {float t=(float)dt/240;key_paint(i,1-t*t*(3-2*t));}
         }
     }
     // мышь: точка отклоняется по движению и плавно возвращается в центр
-    static int macc_x, macc_y;
+    if (!dot_rt) return;
+    if (!mdx && !mdy && !macc_x && !macc_y && !mouse_fx && !mouse_fy) return;
     macc_x += mdx; macc_y += mdy;
     if (!tick) return;
     mdx = macc_x; mdy = macc_y; macc_x = macc_y = 0;
@@ -388,5 +453,7 @@ static void hud_update(int keys, int mdx, int mdy) {
     if (ty > limy) ty = limy;
     if (ty < -limy) ty = -limy;
     mouse_fx += (tx - mouse_fx) * 0.35f; mouse_fy += (ty - mouse_fy) * 0.35f;
-    if (dot_rt) set_v2(m_anch_pos, dot_rt, MX + MW / 2 - 4 + mouse_fx, -(PAD_Y + PAD_H / 2 - 4 - mouse_fy));
+    if (!mdx && mouse_fx > -0.01f && mouse_fx < 0.01f) mouse_fx = 0;
+    if (!mdy && mouse_fy > -0.01f && mouse_fy < 0.01f) mouse_fy = 0;
+    set_v2(m_anch_pos, dot_rt, MX + MW / 2 - 4 + mouse_fx, -(PAD_Y + PAD_H / 2 - 4 - mouse_fy));
 }

@@ -1,0 +1,32 @@
+#!/bin/bash
+# Запуск Granny: Legacy (Game Jolt, Windows-сборка) через Proton Experimental
+# + спидран-мод (version.dll: пропуск подъёма, рестарт по R), FPS слева сверху, осветление
+#   GRANNY_NOMOD=1    — без мода
+#   GRANNY_NOFPS=1    — без счётчика FPS
+#   GRANNY_NOBRIGHT=1 — без осветления
+# granny -tas / --tas / tas — запуск ТАС (отдельно от спидран-мода), то же что granny-tas
+case "$1" in -tas|--tas|tas) shift; exec "$HOME/.local/bin/granny-tas" "$@" ;; esac
+GAME="$HOME/Games/granny-legacy/Granny_Legacy"
+TOOLS="$HOME/Games/granny-legacy/tools/speedrun"
+export STEAM_COMPAT_DATA_PATH="$HOME/Games/granny-legacy/prefix"
+export STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam"
+[ -z "$GRANNY_NOMOD" ] && [ -f "$GAME/version.dll" ] && export WINEDLLOVERRIDES="version=n,b${WINEDLLOVERRIDES:+;$WINEDLLOVERRIDES}"
+if [ -n "$GRANNY_NOMOD" ] || [ ! -f "$GAME/version.dll" ]; then
+    [ -z "$GRANNY_NOFPS" ] && export DXVK_HUD="fps"
+fi
+cd "$GAME" || exit 1
+if [ -z "$GRANNY_NOMOD" ] && [ -f "$GAME/version.dll" ] && [ -f "$TOOLS/media.py" ]; then
+    /usr/bin/python3 "$TOOLS/pace.py" "$GAME"
+    /usr/bin/python3 "$TOOLS/media.py" $$ >"$GAME/granny-media.log" 2>&1 &
+fi
+if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+    python3 "$TOOLS/bright-watch.py" $$ >/dev/null 2>&1 &
+    # автозапись ранов: оставляет только PB (speedrun.ini [record], лог — run-record.log)
+    [ -z "$GRANNY_NOMOD" ] && python3 "$TOOLS/run-record.py" $$ >"$GAME/run-record.log" 2>&1 &
+fi
+# быстрая синхронизация потоков Wine через ядро (картинку не меняет)
+[ -e /dev/ntsync ] && [ -z "$GRANNY_NONTSYNC" ] && export PROTON_USE_NTSYNC=1
+# процессор в режиме «производительность» на время игры (CachyOS game-performance), GRANNY_NOPERF=1 — без него
+PERF=""
+[ -z "$GRANNY_NOPERF" ] && command -v game-performance >/dev/null && PERF="game-performance"
+exec $PERF "$HOME/.local/share/Steam/steamapps/common/Proton - Experimental/proton" run "$GAME/Granny Legacy.exe" "$@"

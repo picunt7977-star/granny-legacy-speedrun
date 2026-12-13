@@ -12,6 +12,8 @@ typedef struct {
     int restart;                                          // 1 — применится после R
 } MI;
 
+static const int mode_vals[] = {0, 1, 2};
+static const char *const mode_names[] = {"original", "Abyss", "Blind Fury"};
 static const int fps_vals[] = {-1, 0, 1};
 static const char *const fps_names[] = {"auto", "off", "on"};
 static const int inp_vals[] = {1, 2, 0};
@@ -27,19 +29,26 @@ static const struct { int w, h; const char *name; } STRETCH[] = {{0, 0, "off"}, 
 
 static const MI MENU[] = {
     {T_HDR, 0, 0, "RUN"},
+    {T_ENUMI, "challenge", "mode", "Custom difficulty", 0, 0, 0, 0, 0, mode_vals, mode_names, 3, 1},
     {T_BOOL, "mod", "auto_skip", "Auto skip wake-up", 0},
     {T_INT, "mod", "skip_speed", "Wake-up skip speed", 20, 2, 50, 2, F_X},
     {T_BOOL, "finish", "screen", "Run complete screen", 1},
     {T_BOOL, "finish", "graph", "PB graph on finish", 1},
     {T_BOOL, "seeds", "auto_best", "Best seed on restart", 0},
     {T_HDR, 0, 0, "HUD"},
-    {T_BOOL, "splits", "panel", "Splits panel", 1},
+    {T_BOOL, "hud", "watermark", "Watermark + FPS", 1, 0, 0, 0, 0, 0, 0, 0, 1},
+    {T_BOOL, "hud", "online_lyrics", "Online lyrics", 1},
+    {T_BOOL, "hud", "media", "Media player (Linux)", 1, 0, 0, 0, 0, 0, 0, 0, 1},
+    {T_BOOL, "splits", "panel", "Splits panel", 1, 0, 0, 0, 0, 0, 0, 0, 1},
+    {T_BOOL, "splits", "live", "Live pace   /   F4 compact", 1, 0, 0, 0, 0, 0, 0, 0, 1},
+    {T_ENUMI, "splits", "route", "Target exit", 0, 0, 0, 0, 0, route_vals, route_names, 5, 1},
     {T_BOOL, "stats", "enabled", "Attempt stats", 1},
     {T_BOOL, "stats", "panel", "Stats card in bed", 1, 0, 0, 0, 0, 0, 0, 0, 1},
     {T_ENUMI, "hud", "input", "Input display", 1, 0, 0, 0, 0, inp_vals, inp_names, 3, 1},
     {T_BOOL, "hud", "fade", "Key release fade", 1, 0, 0, 0, 0, 0, 0, 0, 1},
-    {T_ENUMI, "hud", "fps", "FPS counter", -1, 0, 0, 0, 0, fps_vals, fps_names, 3, 1},
+    {T_ENUMI, "hud", "fps", "Standalone FPS", -1, 0, 0, 0, 0, fps_vals, fps_names, 3, 1},
     {T_HDR, 0, 0, "VIEW"},
+    {T_BOOL, "floor", "glow", "Creaking floor glow", 1},
     {T_BOOL, "crosshair", "minecraft", "Minecraft crosshair", 1, 0, 0, 0, 0, 0, 0, 0, 1},
     {T_INT, "crosshair", "size", "Crosshair size", 12, 4, 40, 2, F_PLAIN, 0, 0, 0, 1},
     {T_STRETCH, "stretch", "w", "Stretched res", 0},
@@ -47,6 +56,9 @@ static const MI MENU[] = {
     {T_INT, "bright", "gamma", "Shadows lift", 0, -100, 100, 5, F_PLAIN},
     {T_INT, "fog", "scale", "Fog distance", 100, 0, 300, 25, F_PCT},
     {T_HDR, 0, 0, "SOUND"},
+    {T_BOOL, "sound", "chase_music", "Restore chase music", 1, 0, 0, 0, 0, 0, 0, 0, 1},
+    {T_INT, "sound", "chase_volume", "Chase volume (%)", 35, 5, 100, 5, F_PLAIN, 0, 0, 0, 1},
+    {T_BOOL, "sound", "chase_alert", "Chase alert", 1, 0, 0, 0, 0, 0, 0, 0, 1},
     {T_BOOL, "sound", "mute_granny_hit", "Mute Granny hit", 1, 0, 0, 0, 0, 0, 0, 0, 1},
     {T_BOOL, "sound", "mute_grandpa_hit", "Mute Grandpa hit", 0, 0, 0, 0, 0, 0, 0, 0, 1},
     {T_HDR, 0, 0, "RECORDING"},
@@ -125,6 +137,7 @@ static void mi_change(const MI *m, int dir) {
         wr_int("stretch", "w", STRETCH[v].w); wr_int("stretch", "h", STRETCH[v].h);
         break;
     }
+    opt_next = 0;
     // сразу в игру — то, что можно без рестарта
     if (m->type == T_STRETCH) {
         stretch_aspect = STRETCH[v].w > 0 ? (float)STRETCH[v].w / (float)STRETCH[v].h : 0;
@@ -135,10 +148,10 @@ static void mi_change(const MI *m, int dir) {
     else if (streq(m->sec, "bright") && streq(m->key, "gamma")) br_gam = v / 100.0f;
 }
 
-#define MN_W 560.0f
-#define MN_ROW 26.0f
+#define MN_W 680.0f
+#define MN_ROW 24.0f
 static float mn_x(void) { return -MN_W / 2; }
-static float mn_y(void) { return -(NMENU * MN_ROW + 100) / 2; }
+static float mn_y(void) { return -(19 * MN_ROW + 110) / 2; }
 
 static void mn_paint_row(int i) {
     const MI *m = &MENU[i];
@@ -146,34 +159,36 @@ static void mn_paint_row(int i) {
     char b[64]; mi_text(m, b);
     set_text(mn_val[i], b);
     int s = i == mn_sel;
-    set_color(mn_bg[i], 1, 1, 1, s ? 0.12f : 0);
-    set_color(mn_lab[i], s ? 1.0f : 0.78f, s ? 1.0f : 0.78f, s ? 1.0f : 0.78f, 1);
-    set_color(mn_val[i], s ? 1.0f : 0.78f, s ? 1.0f : 0.78f, s ? 1.0f : 0.78f, 1);
+    set_color(mn_bg[i], ACCENT, s ? 0.94f : 0);
+    set_color(mn_lab[i], s ? .035f : .81f, s ? .035f : .81f, s ? .035f : .81f, 1);
+    set_color(mn_val[i], s ? .035f : .81f, s ? .035f : .81f, s ? .035f : .81f, 1);
 }
 
 static void mn_build(void) {
     mn_ngo = 0;
     if (!hud_alive || !hud_root) return;
-    float X = mn_x(), Y = mn_y(), H = NMENU * MN_ROW + 100, P = 26;
+    float X = mn_x(), Y = mn_y(), H = 19 * MN_ROW + 110, P = 26;
     void *r = hud_root, *x;
 #define C 0.5f, 0.5f
-    mn_keep(img_at(r, C, X, Y, MN_W, H, 0, 0, 0, 0.86f));
-    mn_keep(img_at(r, C, X, Y, MN_W, 1, 1, 1, 1, 0.14f));
-    x = txt_at(r, C, X + P, Y + 18, 300, 18, 13, 3, 1, "SPEEDRUN MOD"); GREY(x); mn_keep(x);
+    x=img_at(r,C,X,Y,MN_W,H,.028f,.028f,.028f,.95f); round_img(x,0); mn_keep(x);
+    x = txt_at(r, C, X + P, Y + 18, 300, 18, 13, 3, 1, "Granny Legacy     ·     Speedrun"); GREY(x); mn_keep(x);
     x = txt_at(r, C, X + MN_W - P - 300, Y + 18, 300, 18, 12, 5, 0, "INSERT  close"); GREY(x); mn_keep(x);
-    float y = Y + 50;
+    mn_keep(img_at(r,C,X+P,Y+48,MN_W-2*P,1,1,1,1,.14f));
+    mn_keep(img_at(r,C,X+MN_W/2,Y+64,1,H-124,1,1,1,.13f));
+    float y=Y+56,col=X,half=MN_W/2;
     for (int i = 0; i < NMENU; i++, y += MN_ROW) {
         const MI *m = &MENU[i];
         mn_lab[i] = mn_val[i] = mn_bg[i] = 0;
         if (m->type == T_HDR) {
-            x = txt_at(r, C, X + P, y + 6, 300, MN_ROW - 6, 11, 3, 1, m->label); GREY(x); mn_keep(x);
+            if(streq(m->label,"VIEW")){col=X+half;y=Y+56;}
+            x=txt_at(r,C,col+P,y+1,260,MN_ROW-2,11,3,1,m->label); GREY(x);mn_keep(x);
             continue;
         }
-        mn_bg[i] = img_at(r, C, X + 12, y, MN_W - 24, MN_ROW, 1, 1, 1, 0); mn_keep(mn_bg[i]);
-        mn_lab[i] = txt_at(r, C, X + P, y, 300, MN_ROW, 15, 3, 0, m->label); mn_keep(mn_lab[i]);
-        mn_val[i] = txt_at(r, C, X + MN_W - P - 220, y, 220, MN_ROW, 15, 5, 1, ""); mn_keep(mn_val[i]);
+        mn_bg[i] = img_at(r, C, col + 14, y, half - 28, MN_ROW, 1, 1, 1, 0); round_img(mn_bg[i],1); mn_keep(mn_bg[i]);
+        mn_lab[i] = txt_at(r, C, col + P, y, 182, MN_ROW, 13, 3, 0, m->label); mn_keep(mn_lab[i]);
+        mn_val[i] = txt_at(r, C, col + half - P - 107, y, 107, MN_ROW, 13, 5, 1, ""); mn_keep(mn_val[i]);
     }
-    x = txt_at(r, C, X + P, Y + H - 34, MN_W - 2 * P, 20, 12, 3, 0, "UP/DOWN  select     LEFT/RIGHT/ENTER  change     R  = applies after restart");
+    x = txt_at(r, C, X + P, Y + H - 34, MN_W - 2 * P, 20, 12, 3, 0, "Up / Down    Select         Left / Right    Change         R    Restart         F4    Compact splits");
     GREY(x); mn_keep(x);
 #undef C
     for (int i = 0; i < NMENU; i++) mn_paint_row(i);
@@ -193,9 +208,12 @@ static void menu_frame(int f) {
     // клавиши: Insert, ↑ ↓ ← → Enter (с автоповтором при удержании)
     static const int vk[6] = {0x2D, 0x26, 0x28, 0x25, 0x27, 0x0D};
     int k = 0;
-    if (f) for (int i = 0; i < 6; i++) if (GetAsyncKeyState(vk[i]) & 0x8000) k |= 1 << i;
+    if (f && (GetAsyncKeyState(vk[0]) & 0x8000)) k = 1;
+    if (!mn_open && !k) { mn_prev_keys = 0; return; }
+    if (f) for (int i = 1; i < 6; i++) if (GetAsyncKeyState(vk[i]) & 0x8000) k |= 1 << i;
+    if (!mn_open) mn_prev_keys |= k & 0x3E;
     int press = k & ~mn_prev_keys;
-    u64 now = GetTickCount64();
+    u64 now = frame_now;
     if (press) mn_hold_t = now, mn_rep_t = now;
     else if ((k & 0x1E) && now - mn_hold_t > 350 && now - mn_rep_t > 70) { press = k & 0x1E; mn_rep_t = now; }
     mn_prev_keys = k;

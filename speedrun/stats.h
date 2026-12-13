@@ -50,7 +50,7 @@ static void stats_end(int how) {
     }
     // строка в attempts.txt
     SYSTIME st; GetLocalTime(&st);
-    char t[32], line[700];
+    char t[32], line[1536];
     fmt_time(t, (u64)(ms < 0 ? 0 : ms));
     static const char *HOW[3] = {"reset ", "menu  ", "FINISH"};
     wsprintfA(line, "%02u.%02u.%u %02u:%02u  %s  #%d  %s  %s", st.d, st.mo, st.y, st.h, st.mi, sec, st_get(sec, "attempts"), HOW[how], t);
@@ -104,9 +104,8 @@ static void stats_scene(void) {
     int rows = nit < 8 ? nit : 8;
     float X = SPL_X, Y = SPL_Y, W = SPL_W + 40, H = 30 + 22 * 2 + (rows ? 8 + rows * SPL_ROW : 0) + (worst >= 0 ? 30 : 0) + 10;
     void *r = hud_root, *x;
-    st_keep(img_at(r, 0, 1, X, Y, W, H, 0, 0, 0, 0.62f));
-    st_keep(img_at(r, 0, 1, X, Y, W, 1, 1, 1, 1, 0.10f));
-    wsprintfA(b, "STATS  %s", sec);
+    x=img_at(r,0,1,X,Y,W,H,PANEL); round_img(x,0); st_keep(x);
+    wsprintfA(b, "Attempts    %s", sec);
     x = txt_at(r, 0, 1, X + 14, Y + 8, W - 28, 16, 11, 3, 1, b); GREY(x); st_keep(x);
     wsprintfA(b, "attempts %d    finished %d (%d%%)", att, fin, pct(fin, att));
     st_keep(txt_at(r, 0, 1, X + 14, Y + 30, W - 28, 22, 15, 3, 0, b));

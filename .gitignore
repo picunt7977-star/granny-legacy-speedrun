@@ -8,3 +8,4 @@ granny.launcher.bak
 *.dll
 __pycache__/
 re/venv/
+/dist/

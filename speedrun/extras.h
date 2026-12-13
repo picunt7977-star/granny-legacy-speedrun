@@ -29,6 +29,7 @@ static t_ic_int q_target_fps, q_vsync, q_shadows, q_pixel_lights, q_aa, q_aniso,
 static t_ic_float q_shadow_dist, q_lod_bias;
 static t_ic_obj cam_main;
 static t_ic_obj_float cam_set_aspect;
+static float (*cam_get_aspect)(void *);
 static t_ic_obj_bool beh_enable;
 static const void *m_get_color;
 static void *ty_Camera, *ty_PPLayer;
@@ -46,7 +47,7 @@ static void *ty_PPVol;
 static const void *m_tmp_text;
 static int is_wine;
 typedef unsigned char (*t_ic_active)(void *);
-static t_ic_active go_active_self;
+static t_ic_active go_active_self,go_hierarchy;
 static char g_pb[600], g_runs[600];
 
 static void extras_init(void *ga) {
@@ -66,6 +67,7 @@ static void extras_init(void *ga) {
     q_refl = (t_ic_int)ric("UnityEngine.QualitySettings::set_realtimeReflectionProbes");
     q_soft = (t_ic_int)ric("UnityEngine.QualitySettings::set_softParticles");
     cam_main = (t_ic_obj)ric("UnityEngine.Camera::get_main");
+    go_hierarchy=(t_ic_active)ric("UnityEngine.GameObject::get_activeInHierarchy");
     go_active_self = (t_ic_active)ric("UnityEngine.GameObject::get_activeSelf");
     p_fld = (t_fld_name)GetProcAddress(ga, "il2cpp_class_get_field_from_name");
     p_fld_off = (t_fld_off)GetProcAddress(ga, "il2cpp_field_get_offset");
@@ -89,6 +91,7 @@ static void extras_init(void *ga) {
     cam_hdr = (t_ic_obj_bool)ric("UnityEngine.Camera::set_allowHDR");
     cam_msaa = (t_ic_obj_bool)ric("UnityEngine.Camera::set_allowMSAA");
     cam_occl = (t_ic_obj_bool)ric("UnityEngine.Camera::set_useOcclusionCulling");
+    cam_get_aspect = (float (*)(void *))ric("UnityEngine.Camera::get_aspect");
     cam_set_aspect = (t_ic_obj_float)ric("UnityEngine.Camera::set_aspect");
     beh_enable = (t_ic_obj_bool)ric("UnityEngine.Behaviour::set_enabled");
     if (c_GameObject) ty_GameObject = h_type_obj(h_class_type(c_GameObject));
@@ -155,10 +158,10 @@ static void crosshair_scene(void) {
     u64 n = *(u64 *)((char *)arr + 0x18);
     for (u64 i = 0; i < n; i++) {
         void *img = ((void **)((char *)arr + 0x20))[i];
-        if (img && obj_name_is(img, "Crosshair")) { ch_orig = img; break; }
+        if (img && obj_name_is(img, "Crosshair")) { ch_orig = gc_scene_keep(img); break; }
     }
     if (!ch_orig) { logs("crosshair: original not found"); return; }
-    ch_orig_go = inv(m_comp_go, ch_orig, 0);
+    ch_orig_go = gc_scene_keep(inv(m_comp_go, ch_orig, 0));
     // чётные размеры — линии ложатся ровно на пиксели (центр экрана целый), без размытия
     int isz = cfg("crosshair", "size", 12), ith = cfg("crosshair", "thickness", 2);
     isz += isz & 1; ith += ith & 1;
@@ -171,7 +174,11 @@ static void crosshair_scene(void) {
 
 static void crosshair_frame(void) {
     if (!ch_orig || !ch_h) return;
-    int act = obj_bool(m_active_h, ch_orig_go);
+    static u64 last_check;
+    u64 now=frame_now;
+    if(now-last_check<7 && ch_shown>=0)return;
+    last_check=now;
+    int act = go_hierarchy && ch_orig_go ? go_hierarchy(ch_orig_go) : obj_bool(m_active_h, ch_orig_go);
     if (m_get_color) {
         void *box = inv(m_get_color, ch_orig, 0);
         if (box) {
@@ -197,22 +204,36 @@ static void crosshair_frame(void) {
 static float stretch_aspect;
 static void *cams[32];
 static int ncams;
+static u64 stretch_next;
+static float checked_ratio;
+static void *live_cam;
 static void stretch_scene(void) {
-    ncams = 0;
+    ncams = 0; stretch_next=0; live_cam=0;
     if (!ty_Camera) return;
     void *arr = find_all(ty_Camera, 1);
     if (!arr) return;
     u64 n = *(u64 *)((char *)arr + 0x18);
     for (u64 i = 0; i < n && ncams < 32; i++) {
         void *c = ((void **)((char *)arr + 0x20))[i];
-        if (c) cams[ncams++] = c;
+        if (c) cams[ncams++] = gc_scene_keep(c);
     }
     char b[48]; wsprintfA(b, "cameras: %d", ncams); logs(b);
 }
 static void stretch_frame(void) {
     if (stretch_aspect <= 0 || !cam_set_aspect) return;
-    for (int i = 0; i < ncams; i++) cam_set_aspect(cams[i], stretch_aspect);  // каждый кадр: игра/движок может сбросить
-    if (!ncams && cam_main) { void *c = cam_main(); if (c) cam_set_aspect(c, stretch_aspect); }
+    u64 now=frame_now;
+    // Refresh all cameras on scene/ratio change; monitor the active one every frame.
+    if(!cam_get_aspect || !cam_main || now>=stretch_next || checked_ratio!=stretch_aspect){
+        stretch_next=now+100;
+        checked_ratio=stretch_aspect;
+        live_cam=cam_main?gc_scene_keep(cam_main()):0;
+        for(int i=0;i<ncams;i++)
+            if(cams[i] && cams[i]!=live_cam && (!cam_get_aspect || cam_get_aspect(cams[i])!=stretch_aspect))
+                cam_set_aspect(cams[i],stretch_aspect);
+        if(!live_cam)stretch_next=0;
+    }
+    if(live_cam && (!cam_get_aspect || cam_get_aspect(live_cam)!=stretch_aspect))
+        cam_set_aspect(live_cam,stretch_aspect);
 }
 
 // ---------- буст FPS ----------
@@ -272,7 +293,7 @@ static void *txt_at(void *parent, float ax, float ay, float x, float y, float w,
     if (t) place_at(inv(m_comp_go, t, 0), ax, ay, x, y, w, h);
     return t;
 }
-#define GREY(t) do { if (t) set_color(t, 0.58f, 0.58f, 0.58f, 1); } while (0)
+#define GREY(t) do { if (t) set_color(t, .765f,.765f,.765f,1); } while (0)
 
 // ---------- предметы в руке: объект PlayerStuff/HandHoldObjects/<…>Hand включается, когда берёшь предмет ----------
 static const struct { const char *go, *name; } HANDS[] = {
@@ -304,7 +325,24 @@ static int nspl;
 static void *spl_bg, *spl_bg_rt;
 
 // звук удара + поиск объектов рук — один проход по всем GameObject сцены
+static void *alert_type, *alert_source;
+static const void *alert_get, *alert_play, *alert_playing;
+static int alert_active;
+static u64 alert_until;
+#include "chase.h"
+static unsigned hand_hash(const char *s){
+    unsigned hash=0;
+    while(*s)hash=hash*33+(unsigned char)*s++;
+    return hash&127;
+}
 static void scene_objects(void) {
+    hunt_reset();
+    int music=cfg("sound","chase_music",1) && alert_type && alert_get && alert_play && alert_playing;
+    hunt_target=cfg("sound","chase_volume",35);
+    if(hunt_target<5) hunt_target=5;
+    if(hunt_target>100) hunt_target=100;
+    alert_source=0; alert_active=0; alert_until=0;
+    int alert=cfg("sound","chase_alert",1) && alert_type && alert_get && alert_play && alert_playing;
     int mute = cfg("sound", "mute_granny_hit", 1), mute_gp = cfg("sound", "mute_grandpa_hit", 0);
     for (int i = 0; i < NHANDS; i++) hand_go[i] = 0, hand_was[i] = hand_taken[i] = 0;
     hands_primed = 0; nspl = 0; spl_bg = spl_bg_rt = 0;
@@ -313,18 +351,31 @@ static void scene_objects(void) {
     if (!arr) { logs("extras: GameObject search failed"); return; }
     u64 n = *(u64 *)((char *)arr + 0x18);
     int hands = 0;
+    // Build the exact-name index once per scene, instead of scanning all hands per object.
+    int first[128],link[NHANDS];
+    for(int j=0;j<128;j++)((volatile int*)first)[j]=-1;
+    for(int j=NHANDS-1;j>=0;j--){
+        unsigned k=hand_hash(HANDS[j].go);
+        link[j]=first[k];first[k]=j;
+    }
     for (u64 i = 0; i < n; i++) {
         void *go = ((void **)((char *)arr + 0x20))[i];
         if (!go) continue;
         char nm[64]; str_to_ascii(inv(m_getname, go, 0), nm, 64);
+        if (music && streq(nm,"GrannyHuntMusic")) hunt_bind(go);
+        if (alert && streq(nm,"EnemySee")) {
+            void *args[1]={alert_type};
+            alert_source=gc_scene_keep(inv(alert_get,go,args));
+            logs(alert_source ? "alert: EnemySee ready" : "alert: missing AudioSource");
+        }
         // HitGranny — удар, GrannyJumpscare — её крик «поймала» (GrannyCaughtYou); на объектах только AudioSource
         if (m_set_active && ((mute && (streq(nm, "HitGranny") || streq(nm, "GrannyJumpscare"))) || (mute_gp && streq(nm, "HitGrandpa")))) {
             set_bool(m_set_active, go, 0);
             char b[96]; wsprintfA(b, "extras: off %s", nm); logs(b);
             continue;
         }
-        for (int h = 0; h < NHANDS; h++)
-            if (!hand_go[h] && streq(nm, HANDS[h].go)) { hand_go[h] = go; hands++; break; }
+        for (int h=first[hand_hash(nm)]; h>=0; h=link[h])
+            if (!hand_go[h] && streq(nm, HANDS[h].go)) { hand_go[h] = gc_scene_keep(go); hands++; break; }
     }
     char b[48]; wsprintfA(b, "splits: %d hand objects", hands); logs(b);
 }
@@ -344,7 +395,7 @@ static void gametimer_scene(void) {
     u64 n = *(u64 *)((char *)arr + 0x18);
     for (u64 i = 0; i < n; i++) {
         void *t = ((void **)((char *)arr + 0x20))[i];
-        if (t && obj_name_is(t, "TimerGame(L)")) { gt_text = t; gt_go = inv(m_comp_go, t, 0); break; }
+        if (t && obj_name_is(t, "TimerGame(L)")) { gt_text = gc_scene_keep(t); gt_go = gc_scene_keep(inv(m_comp_go, t, 0)); break; }
     }
     logs(gt_text ? "game timer: found" : "game timer: not found");
 }
@@ -380,27 +431,12 @@ static int cur_run_ms(void) { int g = game_ms(); return g >= 0 ? g : (int)(GetTi
 #define SPL_Y 64.0f
 #define SPL_W 240.0f
 #define SPL_ROW 22.0f
-static void splits_add_row(int i) {
-    if (!hud_alive || !hud_root || !cfg("splits", "panel", 1)) return;
-    if (!spl_bg) {
-        spl_bg = img_at(hud_root, 0, 1, SPL_X, SPL_Y, SPL_W, 34, 0, 0, 0, 0.62f);
-        spl_bg_rt = tr_of(last_go);
-        img_at(hud_root, 0, 1, SPL_X, SPL_Y, SPL_W, 1, 1, 1, 1, 0.10f);
-        void *h = txt_at(hud_root, 0, 1, SPL_X + 14, SPL_Y + 8, SPL_W - 28, 16, 11, 3 /*MiddleLeft*/, 1, "ITEMS");
-        GREY(h);
-    }
-    char t[32]; fmt_time(t, spl[i].ms);
-    float y = SPL_Y + 30 + i * SPL_ROW;
-    txt_at(hud_root, 0, 1, SPL_X + 14, y, 70, SPL_ROW, 15, 5 /*MiddleRight*/, 1, t);
-    txt_at(hud_root, 0, 1, SPL_X + 98, y, SPL_W - 112, SPL_ROW, 15, 3 /*MiddleLeft*/, 0, spl[i].name);
-    if (spl_bg_rt) set_v2(m_size, spl_bg_rt, SPL_W, 30 + (i + 1) * SPL_ROW + 10);
-}
-
+static void splits_add_row(int i);
 static void splits_frame(void) {
-    if (!go_active_self || t_state == 0) return;
+    if (!go_active_self || t_state != 1 || nspl >= MAXSPL) return;
     if (++poll_tick & 1) return;  // раз в 2 кадра
     for (int h = 0; h < NHANDS; h++) {
-        if (!hand_go[h]) continue;
+        if (!hand_go[h] || hand_taken[h]) continue;
         unsigned char on = go_active_self(hand_go[h]);
         // первый опрос — только запоминаем; дальше — включение объекта = предмет взят (первый раз за ран)
         if (hands_primed && on && !hand_was[h] && !hand_taken[h] && t_state == 1 && nspl < MAXSPL) {
@@ -456,7 +492,7 @@ static void fmt_delta(char *b, int d) {
 }
 
 // ---------- экран RUN COMPLETE ----------
-static int attempts;
+
 static const char *DIFF[] = {"Easy", "Normal", "Hard", "Extreme", "Impossible", "Hollow"};  // PlayerPrefs Diff 0..5
 static const char *ENDING[] = {"Door", "Car", "Sewer", "Robot"};
 static const struct { const char *key, *label; } MODS[] = {
@@ -465,7 +501,25 @@ static const struct { const char *key, *label; } MODS[] = {
     {"Limping", "Limping"}, {"Holiday", "Holiday"}, {"GrannyWP", "Granny weapon"}, {"LightsHouse", "Lights"},
     {"LavaFrance", "Lava"}, {"GlitchesAndShit", "Glitches"},
 };
-static const char *diff_name(int d) { return d >= 0 && d < 6 ? DIFF[d] : "?"; }
+static const char *diff_name(int d) { return cm_mode == 1 ? "Abyss" : cm_mode == 2 ? "BlindFury" : d >= 0 && d < 6 ? DIFF[d] : "?"; }
+
+#include "pace.h"
+static void splits_add_row(int i) {
+    if (!hud_alive || !hud_root || !pace_visible) return;
+    if(pace_root){pace_draw(i+1);return;}
+    if (!spl_bg) {
+        spl_bg = img_at(hud_root, 0, 1, SPL_X, SPL_Y, SPL_W, 34, PANEL);
+        spl_bg_rt = tr_of(last_go);
+        round_img(spl_bg,0);
+        void *h = txt_at(hud_root, 0, 1, SPL_X + 14, SPL_Y + 8, SPL_W - 28, 16, 11, 3 /*MiddleLeft*/, 1, "Splits");
+        GREY(h);
+    }
+    char t[32]; fmt_time(t, spl[i].ms);
+    float y = SPL_Y + 30 + i * SPL_ROW;
+    txt_at(hud_root, 0, 1, SPL_X + 14, y, 70, SPL_ROW, 15, 5 /*MiddleRight*/, 1, t);
+    txt_at(hud_root, 0, 1, SPL_X + 98, y, SPL_W - 112, SPL_ROW, 15, 3 /*MiddleLeft*/, 0, spl[i].name);
+    if (spl_bg_rt) set_v2(m_size, spl_bg_rt, SPL_W, 30 + (i + 1) * SPL_ROW + 10);
+}
 
 static void caption_scene(void) {  // подпись под таймером: категория рана
     if (!hud_caption) return;
@@ -487,6 +541,7 @@ static void run_complete(int ending) {
     // личный рекорд по категории: версия + extras + сложность + концовка (+ глитчи)
     char cat[64]; wsprintfA(cat, "v1.%d%s_%s_%s%s", ver, ext ? "_extras" : "", diff_name(diff), ENDING[ending & 3], glitches ? "_glitched" : "");
     int old_pb = (int)GetPrivateProfileIntA("pb", cat, 0, g_pb);
+    pace_finish(ending,(int)ms,old_pb && old_pb<(int)ms?old_pb:(int)ms);
     int new_pb = !old_pb || (int)ms < old_pb;
     pbs_load(cat);            // сплиты прошлого PB — для графика
     if (new_pb) pbs_save(cat);
@@ -502,7 +557,7 @@ static void run_complete(int ending) {
     {
         HANDLE f = CreateFileA(g_runs, 4 /*FILE_APPEND_DATA*/, 1, 0, 4 /*OPEN_ALWAYS*/, 0x80, 0);
         if (f != (HANDLE)-1) {
-            char line[1024];
+            char line[2048];
             wsprintfA(line, "%02u.%02u.%u %02u:%02u  %s  %s  1.%d%s  %s  seed %d%s  attempt %d  mods: %s%s",
                       st.d, st.mo, st.y, st.h, st.mi, t, ENDING[ending & 3], ver, ext ? "+Extras" : "",
                       diff_name(diff), seed, rnd ? " (random)" : "", attempts, mods, new_pb ? "  PB" : "");
@@ -529,11 +584,11 @@ static void run_complete(int ending) {
     float X = -W / 2, Y = -H / 2 - 20;  // левый верх относительно центра (y вниз)
     void *r = hud_root, *x;
 #define C 0.5f, 0.5f
-    img_at(r, C, X, Y, W, H, 0, 0, 0, 0.80f);
+    round_img(img_at(r, C, X, Y, W, H, .032f,.032f,.032f,.93f),0);
     img_at(r, C, X, Y, W, 1, 1, 1, 1, 0.14f);
 
     x = txt_at(r, C, X + P, Y + 22, 300, 16, 12, 3, 1, "RUN COMPLETE"); GREY(x);
-    wsprintfA(b, "%02u.%02u.%u  %02u:%02u", st.d, st.mo, st.y, st.h, st.mi);
+    wsprintfA(b, "Session  %d / %d      %02u.%02u.%u  %02u:%02u",pace_finished,pace_started,st.d, st.mo, st.y, st.h, st.mi);
     x = txt_at(r, C, X + W - P - 300, Y + 22, 300, 16, 12, 5, 0, b); GREY(x);
 
     txt_at(r, C, X + P - 2, Y + 42, 360, 72, 64, 3, 1, t);
@@ -572,7 +627,7 @@ static void run_complete(int ending) {
     float yy = Y + 250;
     if (nspl) {
         img_at(r, C, X + P, yy, W - 2 * P, 1, 1, 1, 1, 0.12f);
-        x = txt_at(r, C, X + P, yy + 12, 200, 16, 11, 3, 1, "ITEMS"); GREY(x);
+        x = txt_at(r, C, X + P, yy + 12, 200, 16, 11, 3, 1, "Splits"); GREY(x);
         wsprintfA(b, "%d picked up", nspl);
         x = txt_at(r, C, X + W - P - 200, yy + 12, 200, 16, 11, 5, 0, b); GREY(x);
         float cw = (W - 2 * P) / 2;
@@ -600,11 +655,11 @@ static void run_complete(int ending) {
             float len = (bw / 2 - 6) * (float)a / (float)maxd;
             if (len < 2) len = 2;
             txt_at(r, C, X + P, cy, lw - 10, 20, 13, 3, 0, spl[gi[k]].name);
-            if (d < 0) img_at(r, C, c0 - len, cy + 5, len, 10, 0.40f, 0.86f, 0.48f, 0.95f);
-            else img_at(r, C, c0 + 1, cy + 5, len, 10, 0.95f, 0.42f, 0.36f, 0.95f);
+            if (d < 0) img_at(r, C, c0 - len, cy + 5, len, 10, 1, 1, 1, 0.95f);
+            else img_at(r, C, c0 + 1, cy + 5, len, 10, .46f,.46f,.46f, 0.95f);
             fmt_delta(b, d);
             x = txt_at(r, C, X + W - P - dw, cy, dw, 20, 13, 5, 1, b);
-            if (x) { if (d < 0) set_color(x, 0.55f, 0.92f, 0.6f, 1); else set_color(x, 1, 0.55f, 0.5f, 1); }
+            if (x) { if (d < 0) set_color(x, 1,1,1, 1); else set_color(x, .72f,.72f,.72f, 1); }
         }
         yy += 44 + ng * 20;
     }
@@ -628,6 +683,7 @@ static void run_complete(int ending) {
 #define MAXCG 16
 static struct { void *cg; float *exp_v, *gam_v; } cgs[MAXCG];
 static int ncg, cg_tick;
+static u64 next_profile_scan;
 static float br_exp, br_gam;
 // профиль цветокоррекции общий и переживает рестарт (а копии профиля копируют уже осветлённое значение),
 // поэтому помним пары «что записали мы → какое было у игры», чтобы не прибавлять сдвиг повторно
@@ -654,9 +710,13 @@ static void *obj_field_ptr(void *obj, const char *name) {  // адрес пол�
 }
 static void cg_add(void *cg) {
     for (int i = 0; i < ncg; i++) if (cgs[i].cg == cg) return;
-    if (ncg >= MAXCG) return;
+    if (ncg >= MAXCG || !gc_scene_keep(cg)) return;
     void **pe = (void **)obj_field_ptr(cg, "postExposure"), **pg = (void **)obj_field_ptr(cg, "gamma");
     void *pexp = pe ? *pe : 0, *pgam = pg ? *pg : 0;
+    // Сохраняем и параметры: игра может заменить их в живом профиле,
+    // а exp_v/gam_v продолжают указывать внутрь прежних объектов.
+    if (pexp && !gc_scene_keep(pexp)) return;
+    if (pgam && !gc_scene_keep(pgam)) return;
     void **gm = (void **)obj_field_ptr(cg, "gradingMode");
     int *mode = gm ? (int *)obj_field_ptr(*gm, "value") : 0;
     float *ev = (float *)obj_field_ptr(pexp, "value");
@@ -700,8 +760,19 @@ static void bright_scan(void) {  // профили могут копироват
 // ---------- туман: чёрный, вдали экспозиция его не осветляет — отодвигаем ----------
 static float fog_k, fog_set_s = -1e9f, fog_set_e = -1e9f, fog_set_d = -1e9f;
 static int fog_tick, fog_logged;
+// Shared by the frame handlers. Menu edits invalidate immediately.
+static int opt_fog, opt_kd, opt_ku, opt_glow;
+static u64 opt_next;
+static void refresh_options(u64 now) {
+    if (now < opt_next) return;
+    opt_fog = cfg("fog", "scale", 100);
+    opt_kd = cfg("bright", "key_down", 0xDB);
+    opt_ku = cfg("bright", "key_up", 0xDD);
+    opt_glow = cfg("floor", "glow", 1) != 0;
+    opt_next = now + 1000;
+}
 static void fog_frame(void) {
-    int pct = cfg("fog", "scale", 100);  // % дальности тумана: 100 — как в игре, 0 — без тумана
+    int pct = opt_fog;  // % дальности тумана: 100 — как в игре, 0 — без тумана
     if (pct == 100 || !fog_get || !fog_ge || !fog_se) return;
     if (++fog_tick % 20) return;
     if (!fog_get()) return;
@@ -717,16 +788,16 @@ static void fog_frame(void) {
 
 static void bright_scene(void) {
     fog_set_s = fog_set_e = fog_set_d = -1e9f; fog_logged = 0;
-    ncg = 0; cg_tick = 0;
+    ncg = 0; cg_tick = 0; next_profile_scan=GetTickCount64()+3000;
     br_exp = cfg("bright", "exposure", 0) / 100.0f;  // в сотых EV: 100 = вдвое светлее
     br_gam = cfg("bright", "gamma", 0) / 100.0f;     // сдвиг гаммы, сотые
     bright_scan();  // ищем всегда: яркость можно менять клавишами прямо в игре
     char b[64]; wsprintfA(b, "bright: %d color gradings", ncg); logs(b);
 }
 static int br_prev_keys;
-static void bright_keys(void) {  // [ и ] — темнее/светлее на 0.1 EV, сохраняется в speedrun.ini
-    int kd = cfg("bright", "key_down", 0xDB), ku = cfg("bright", "key_up", 0xDD);
-    int k = focused() ? ((GetAsyncKeyState(kd) & 0x8000) ? 1 : 0) | ((GetAsyncKeyState(ku) & 0x8000) ? 2 : 0) : 0;
+static void bright_keys(int focus) {  // [ и ] — темнее/светлее на 0.1 EV, сохраняется в speedrun.ini
+    int kd = opt_kd, ku = opt_ku;
+    int k = focus ? ((GetAsyncKeyState(kd) & 0x8000) ? 1 : 0) | ((GetAsyncKeyState(ku) & 0x8000) ? 2 : 0) : 0;
     int press = k & ~br_prev_keys; br_prev_keys = k;
     if (!press) return;
     int e = (int)(br_exp * 100 + (br_exp >= 0 ? 0.5f : -0.5f)) + ((press & 2) ? 10 : 0) - ((press & 1) ? 10 : 0);
@@ -739,11 +810,12 @@ static void bright_keys(void) {  // [ и ] — темнее/светлее на 
         set_text(hud_hint, b);
     }
 }
-static void bright_frame(void) {
+static void bright_frame(int focus) {
     if (!ty_PPVol) return;
-    bright_keys();
-    if (++cg_tick % 600 == 0) bright_scan();
-    if (cg_tick % 4) return;
+    bright_keys(focus);
+    if (++cg_tick % 4) return;
+    u64 now=frame_now;
+    if(now>=next_profile_scan){bright_scan();next_profile_scan=now+(ncg?10000:2000);}
     for (int i = 0; i < ncg; i++) {
         if (cgs[i].exp_v) { float v = *cgs[i].exp_v, nv = adj_value(v, br_exp, wexp, &nwexp); if (nv != v) *cgs[i].exp_v = nv; }
         if (cgs[i].gam_v) { float v = *cgs[i].gam_v, nv = adj_value(v, br_gam, wgam, &nwgam); if (nv != v) *cgs[i].gam_v = nv; }
@@ -751,21 +823,29 @@ static void bright_frame(void) {
 }
 
 static void *fps_t;
-static u64 fps_t0;
+static u64 fps_t0,fps_first;
 static int fps_n;
+#include "dock.h"
 static void fps_scene(void) {
     fps_t = 0;
+    dock_scene();
+    if(watermark){fps_first=fps_t0;return;}
     int mode = cfg("hud", "fps", -1);  // -1 — авто: только на Windows (под Proton считает DXVK)
-    if (mode == 0 || (mode < 0 && is_wine) || !hud_root) return;
+    if (mode == 0 || !hud_root) return;
     fps_t = txt_at(hud_root, 0, 1, 8, 4, 160, 20, 14, 3, 1, "FPS");
-    fps_t0 = GetTickCount64(); fps_n = 0;
+    fps_first=fps_t0 = GetTickCount64(); fps_n = 0;
 }
 static void fps_frame(void) {
     if (!fps_t) return;
     fps_n++;
-    u64 now = GetTickCount64();
-    if (now - fps_t0 < 500) return;
-    char b[24]; wsprintfA(b, "FPS %u", (u32)(fps_n * 1000 / (now - fps_t0))); set_text(fps_t, b);
+    u64 now = frame_now;
+    if (now <= fps_t0 || now - fps_t0 < 500) return;
+    static int prev_fps=-1;
+    int value=(int)(fps_n*1000/(now-fps_t0));
+    if(value!=prev_fps || fps_n==1 || fps_t0==fps_first){
+        char b[24];wsprintfA(b,watermark?"%u":"FPS %u",value);set_text(fps_t,b);
+        prev_fps=value;
+    }
     fps_t0 = now; fps_n = 0;
 }
 
@@ -773,6 +853,7 @@ static void fps_frame(void) {
 static void extras_scene(void) {  // новая сцена (после hud_create)
     int sw = cfg("stretch", "w", 0), sh = cfg("stretch", "h", 0);
     stretch_aspect = sw > 0 && sh > 0 ? (float)sw / (float)sh : 0;
+    opt_next = 0;
     boost_apply();
     scene_objects();
     crosshair_scene();
@@ -783,12 +864,17 @@ static void extras_scene(void) {  // новая сцена (после hud_creat
     run_ms_src = gt_text ? game_ms : 0;
     bright_scene();
     fps_scene();
+    pace_build();
 }
-static void extras_frame(void) {
+static void extras_frame(int focus) {
+    refresh_options(frame_now);
     stretch_frame();
     crosshair_frame();
     splits_frame();
-    bright_frame();
+    pace_frame(focus);
+    bright_frame(focus);
     fog_frame();
     fps_frame();
+    dock_frame(focus);
+    hunt_frame();
 }

@@ -17,3 +17,10 @@ GetLocalTime
 WritePrivateProfileStringA
 GetSystemDirectoryA
 GetPrivateProfileStringA
+
+ReadFile
+CreateFileMappingA
+MapViewOfFile
+UnmapViewOfFile
+QueryPerformanceCounter
+QueryPerformanceFrequency

@@ -78,7 +78,7 @@ static void scan_start(void) {
         void *go = inv(m_comp_go, sm, 0);
         if (!go || !obj_bool(m_active_h, go)) continue;  // только активный (текущая версия)
         str_to_ascii(inv(m_getname, sm, 0), sc_name[sc_nmgr], 64);
-        sc_mgr[sc_nmgr++] = sm;
+        sc_mgr[sc_nmgr++] = gc_scene_keep(sm);
     }
     if (!sc_nmgr) { logs("SCAN: no active SeedManager (seed system off? toggle in menu)"); return; }
 
