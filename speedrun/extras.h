@@ -284,14 +284,11 @@ static void boost_apply(void) {
 
 // ---------- элементы с якорем в левом верхнем углу / в центре ----------
 static void *img_at(void *parent, float ax, float ay, float x, float y, float w, float h, float r, float g, float b, float a) {
-    void *img = make_image(parent, "i", 0, 0, 1, 1, r, g, b, a);
-    place_at(last_go, ax, ay, x, y, w, h);
-    return img;
+    return anchored_image(parent,"i",ax,ay,x,y,w,h,r,g,b,a);
 }
 static void *txt_at(void *parent, float ax, float ay, float x, float y, float w, float h, int size, int align, int bold, const char *s) {
-    void *t = make_text(parent, "t", 0, 0, 1, 1, size, align, bold, s);
-    if (t) place_at(inv(m_comp_go, t, 0), ax, ay, x, y, w, h);
-    return t;
+    return anchored_text(parent,"t",ax,ay,x,y,w,h,size,align,bold,s);
+
 }
 #define GREY(t) do { if (t) set_color(t, .765f,.765f,.765f,1); } while (0)
 
@@ -317,7 +314,7 @@ static const struct { const char *go, *name; } HANDS[] = {
 #define NHANDS (int)(sizeof HANDS / sizeof HANDS[0])
 static void *hand_go[NHANDS];
 static unsigned char hand_was[NHANDS], hand_taken[NHANDS];
-static int hands_primed, poll_tick;
+static int hands_primed, poll_tick, pending_hands[NHANDS], pending_count;
 
 #define MAXSPL 24
 static struct { u32 ms; const char *name; } spl[MAXSPL];
@@ -345,7 +342,7 @@ static void scene_objects(void) {
     int alert=cfg("sound","chase_alert",1) && alert_type && alert_get && alert_play && alert_playing;
     int mute = cfg("sound", "mute_granny_hit", 1), mute_gp = cfg("sound", "mute_grandpa_hit", 0);
     for (int i = 0; i < NHANDS; i++) hand_go[i] = 0, hand_was[i] = hand_taken[i] = 0;
-    hands_primed = 0; nspl = 0; spl_bg = spl_bg_rt = 0;
+    pending_count=0; hands_primed = 0; nspl = 0; spl_bg = spl_bg_rt = 0;
     if (!ty_GameObject) return;
     void *arr = find_all(ty_GameObject, 1);
     if (!arr) { logs("extras: GameObject search failed"); return; }
@@ -377,6 +374,7 @@ static void scene_objects(void) {
         for (int h=first[hand_hash(nm)]; h>=0; h=link[h])
             if (!hand_go[h] && streq(nm, HANDS[h].go)) { hand_go[h] = gc_scene_keep(go); hands++; break; }
     }
+    for(int h=0;h<NHANDS;h++)if(hand_go[h])pending_hands[pending_count++]=h;
     char b[48]; wsprintfA(b, "splits: %d hand objects", hands); logs(b);
 }
 
@@ -435,8 +433,10 @@ static void splits_add_row(int i);
 static void splits_frame(void) {
     if (!go_active_self || t_state != 1 || nspl >= MAXSPL) return;
     if (++poll_tick & 1) return;  // раз в 2 кадра
-    for (int h = 0; h < NHANDS; h++) {
-        if (!hand_go[h] || hand_taken[h]) continue;
+    int kept=0;
+    for (int i=0;i<pending_count;i++) {
+        int h=pending_hands[i];
+
         unsigned char on = go_active_self(hand_go[h]);
         // первый опрос — только запоминаем; дальше — включение объекта = предмет взят (первый раз за ран)
         if (hands_primed && on && !hand_was[h] && !hand_taken[h] && t_state == 1 && nspl < MAXSPL) {
@@ -447,8 +447,10 @@ static void splits_frame(void) {
             splits_add_row(nspl);
             nspl++;
         }
+        if(!hand_taken[h])pending_hands[kept++]=h;
         hand_was[h] = on;
     }
+    pending_count=kept;
     hands_primed = 1;
 }
 
@@ -487,8 +489,8 @@ static int pbs_delta(int i, int *d) {
     return 0;
 }
 static void fmt_delta(char *b, int d) {
-    u32 a = (u32)(d < 0 ? -d : d) / 10;
-    wsprintfA(b, "%c%u.%02u", d < 0 ? '-' : '+', a / 100, a % 100);
+    u32 a = (u32)(d < 0 ? -d : d);
+    wsprintfA(b, "%c%u.%03u", d < 0 ? '-' : '+', a / 1000, a % 1000);
 }
 
 // ---------- экран RUN COMPLETE ----------
@@ -529,18 +531,20 @@ static void caption_scene(void) {  // подпись под таймером: к
     set_text(hud_caption, b);
 }
 
+#include "finish.h"
 static void run_complete(int ending) {
     int g = game_ms();
     u64 ms = g >= 0 ? (u64)g : t_end - t_start;  // точное время — с таймера игры
     run_final_ms = (int)ms;
     int ver = pref_get("CURVERSION", 8), ext = pref_get("Extras", 0), diff = pref_get("Diff", 0);
     int seed = pref_get("GameSeed", 0), rnd = pref_get("RandomSeed", 0), glitches = pref_get("GlitchesAndShit", 0);
-    char t[32], b[256], mods[256];
+    char t[32], mods[256];
     fmt_time(t, ms);
 
     // личный рекорд по категории: версия + extras + сложность + концовка (+ глитчи)
     char cat[64]; wsprintfA(cat, "v1.%d%s_%s_%s%s", ver, ext ? "_extras" : "", diff_name(diff), ENDING[ending & 3], glitches ? "_glitched" : "");
     int old_pb = (int)GetPrivateProfileIntA("pb", cat, 0, g_pb);
+    finish_compare(ending,(int)ms);
     pace_finish(ending,(int)ms,old_pb && old_pb<(int)ms?old_pb:(int)ms);
     int new_pb = !old_pb || (int)ms < old_pb;
     pbs_load(cat);            // сплиты прошлого PB — для графика
@@ -575,105 +579,8 @@ static void run_complete(int ending) {
 
     if (!hud_alive || !hud_root || !cfg("finish", "screen", 1)) return;
 
-    // ---- панель по центру: монохром ----
-    float W = 640, P = 28;
-    int srows = (nspl + 1) / 2;
-    int graph = cfg("finish", "graph", 1), ng = 0, gd[MAXSPL], gi[MAXSPL];
-    if (graph) for (int i = 0; i < nspl; i++) if (pbs_delta(i, &gd[ng])) gi[ng++] = i;
-    float H = 262 + (nspl ? 40 + srows * 22 : 0) + (ng ? 44 + ng * 20 : 0) + 44;
-    float X = -W / 2, Y = -H / 2 - 20;  // левый верх относительно центра (y вниз)
-    void *r = hud_root, *x;
-#define C 0.5f, 0.5f
-    round_img(img_at(r, C, X, Y, W, H, .032f,.032f,.032f,.93f),0);
-    img_at(r, C, X, Y, W, 1, 1, 1, 1, 0.14f);
+    finish_card((int)ms,old_pb,ending,ver,ext,diff,seed,rnd,glitches,mods,&st);
 
-    x = txt_at(r, C, X + P, Y + 22, 300, 16, 12, 3, 1, "RUN COMPLETE"); GREY(x);
-    wsprintfA(b, "Session  %d / %d      %02u.%02u.%u  %02u:%02u",pace_finished,pace_started,st.d, st.mo, st.y, st.h, st.mi);
-    x = txt_at(r, C, X + W - P - 300, Y + 22, 300, 16, 12, 5, 0, b); GREY(x);
-
-    txt_at(r, C, X + P - 2, Y + 42, 360, 72, 64, 3, 1, t);
-    // PB справа
-    x = txt_at(r, C, X + W - P - 240, Y + 50, 240, 16, 11, 5, 1, new_pb ? "NEW PERSONAL BEST" : "PERSONAL BEST"); GREY(x);
-    {
-        char p[32]; fmt_time(p, (u64)(new_pb ? (int)ms : old_pb));
-        txt_at(r, C, X + W - P - 240, Y + 68, 240, 28, 24, 5, 1, p);
-        if (old_pb) {
-            int d = (int)ms - old_pb; u32 ad = (u32)(d < 0 ? -d : d) / 10;
-            wsprintfA(b, "%c%u.%02u", d < 0 ? '-' : '+', ad / 100, ad % 100);
-        } else wsprintfA(b, "first run in category");
-        x = txt_at(r, C, X + W - P - 240, Y + 96, 240, 16, 13, 5, 0, b); GREY(x);
-    }
-    img_at(r, C, X + P, Y + 128, W - 2 * P, 1, 1, 1, 1, 0.12f);
-
-    // сетка параметров: подпись (серая, мелкая) + значение
-    {
-        char v[8][96];
-        const char *lab[8] = {"ENDING", "VERSION", "DIFFICULTY", "EXTRAS", "SEED", "GLITCHES", "ATTEMPT", "MODIFIERS"};
-        wsprintfA(v[0], "%s", ENDING[ending & 3]);
-        wsprintfA(v[1], "1.%d", ver);
-        wsprintfA(v[2], "%s", diff_name(diff));
-        wsprintfA(v[3], "%s", ext ? "On" : "Off");
-        wsprintfA(v[4], "%d%s", seed, rnd ? " (random)" : "");
-        wsprintfA(v[5], "%s", glitches ? "On" : "Off");
-        wsprintfA(v[6], "#%d", attempts);
-        wsprintfA(v[7], "%s", mods);
-        float cw = (W - 2 * P) / 2;
-        for (int i = 0; i < 8; i++) {
-            float cx = X + P + (i / 4) * cw, cy = Y + 142 + (i % 4) * 26;
-            x = txt_at(r, C, cx, cy, 96, 24, 11, 3, 1, lab[i]); GREY(x);
-            txt_at(r, C, cx + 100, cy, cw - 108, 24, 15, 3, 0, v[i]);
-        }
-    }
-    float yy = Y + 250;
-    if (nspl) {
-        img_at(r, C, X + P, yy, W - 2 * P, 1, 1, 1, 1, 0.12f);
-        x = txt_at(r, C, X + P, yy + 12, 200, 16, 11, 3, 1, "Splits"); GREY(x);
-        wsprintfA(b, "%d picked up", nspl);
-        x = txt_at(r, C, X + W - P - 200, yy + 12, 200, 16, 11, 5, 0, b); GREY(x);
-        float cw = (W - 2 * P) / 2;
-        for (int i = 0; i < nspl; i++) {
-            int col = i / srows, row = i % srows;  // по столбцам
-            float cx = X + P + col * cw, cy = yy + 36 + row * 22;
-            char st2[32]; fmt_time(st2, spl[i].ms);
-            txt_at(r, C, cx, cy, 72, 22, 15, 5, 1, st2);
-            txt_at(r, C, cx + 86, cy, cw - 94, 22, 15, 3, 0, spl[i].name);
-        }
-        yy += 40 + srows * 22;
-    }
-    // график разниц со сплитами прошлого PB: влево (зелёный) — быстрее, вправо (красный) — медленнее
-    if (ng) {
-        img_at(r, C, X + P, yy, W - 2 * P, 1, 1, 1, 1, 0.12f);
-        x = txt_at(r, C, X + P, yy + 12, 200, 16, 11, 3, 1, "VS PERSONAL BEST"); GREY(x);
-        x = txt_at(r, C, X + W - P - 240, yy + 12, 240, 16, 11, 5, 0, "left faster   right slower"); GREY(x);
-        float lw = 150, dw = 76, bx = X + P + lw, bw = W - 2 * P - lw - dw, c0 = bx + bw / 2, gy = yy + 36;
-        int maxd = 1000;
-        for (int k = 0; k < ng; k++) { int a = gd[k] < 0 ? -gd[k] : gd[k]; if (a > maxd) maxd = a; }
-        img_at(r, C, c0, gy, 1, ng * 20, 1, 1, 1, 0.30f);
-        for (int k = 0; k < ng; k++) {
-            float cy = gy + k * 20;
-            int d = gd[k], a = d < 0 ? -d : d;
-            float len = (bw / 2 - 6) * (float)a / (float)maxd;
-            if (len < 2) len = 2;
-            txt_at(r, C, X + P, cy, lw - 10, 20, 13, 3, 0, spl[gi[k]].name);
-            if (d < 0) img_at(r, C, c0 - len, cy + 5, len, 10, 1, 1, 1, 0.95f);
-            else img_at(r, C, c0 + 1, cy + 5, len, 10, .46f,.46f,.46f, 0.95f);
-            fmt_delta(b, d);
-            x = txt_at(r, C, X + W - P - dw, cy, dw, 20, 13, 5, 1, b);
-            if (x) { if (d < 0) set_color(x, 1,1,1, 1); else set_color(x, .72f,.72f,.72f, 1); }
-        }
-        yy += 44 + ng * 20;
-    }
-    img_at(r, C, X + P, yy + 8, W - 2 * P, 1, 1, 1, 1, 0.12f);
-    {
-        char m[96]; m[0] = 0;
-        if (stretch_aspect > 0) scat(m, "stretched ");
-        if (cfg("boost", "enabled", 0)) scat(m, "fps boost ");
-        if (cfg("bright", "exposure", 0) || cfg("bright", "gamma", 0)) scat(m, "bright ");
-        wsprintfA(b, "mod: %s", m[0] ? m : "clean");
-        x = txt_at(r, C, X + P, yy + 16, 300, 24, 12, 3, 0, b); GREY(x);
-    }
-    x = txt_at(r, C, X + W - P - 300, yy + 16, 300, 24, 12, 5, 1, "R  NEXT RUN"); GREY(x);
-#undef C
 }
 
 // ---------- яркость от мода: цветокоррекция пост-обработки игры (как шейдер на весь экран) ----------
@@ -867,6 +774,7 @@ static void extras_scene(void) {  // новая сцена (после hud_creat
     run_ms_src = gt_text ? game_ms : 0;
     bright_scene();
     fps_scene();
+    fin.root=0;
     pace_build();
 }
 static void extras_frame(int focus) {
@@ -875,6 +783,7 @@ static void extras_frame(int focus) {
     crosshair_frame();
     splits_frame();
     pace_frame(focus);
+    finish_frame(focus);
     bright_frame(focus);
     fog_frame();
     fps_frame();

@@ -449,7 +449,7 @@ def main(pid):
             if not lrc_job.done():line='Поиск текста…'
             elif not lines:line='Текст не найден' if online else 'Поиск текста выключен'
             elif i<0:line='♪'
-            else:line=lines[i][1] or '♪' 
+            else:line=lines[i][1] or '♪'
             start=lines[i][0] if i>=0 else ms
             end=lines[i+1][0] if i+1<len(lines) else length*1000
             playing=player.props.playback_status==P.PlaybackStatus.PLAYING

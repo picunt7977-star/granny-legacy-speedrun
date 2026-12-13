@@ -28,6 +28,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import hashlib
 out=Path('../dist/GrannySpeedrunMod.zip')
 with ZipFile(out,'w',ZIP_DEFLATED) as z:
+    z.write('../docs/finish.svg','docs/finish.svg')
     for f in ('version.dll','speedrun.ini','../README.md'):
         z.write(f,Path(f).name)
     for f in ('granny','pace.py','media.py','run-record.py','bright-watch.py','bright.frag'):

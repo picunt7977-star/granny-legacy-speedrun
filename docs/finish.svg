@@ -1,0 +1,59 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 520' width='1280' height='1040'><rect width='640' height='520' fill='#242426'/><g transform='translate(40 39)' font-family='Liberation Sans,Arial,sans-serif'>
+<g fill='rgb(6,6,6)' opacity='0.94'><rect x='0' y='0' width='560' height='441' rx='11'/></g>
+<g fill='rgb(255,255,255)' opacity='1.00'><rect x='22' y='17' width='114' height='24' rx='5'/></g>
+<g fill='rgb(11,11,11)' opacity='1.00'><text x='79' y='32.74' text-anchor='middle' font-size='11' font-weight='700' xml:space='preserve'>PERSONAL BEST</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='33.76' text-anchor='end' font-size='14' font-weight='700' xml:space='preserve'>Door    /    Easy    /    1.0</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='19' y='94.36' text-anchor='start' font-size='54' font-weight='700' xml:space='preserve'>00:24.361</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='538' y='65.08' text-anchor='end' font-size='12' font-weight='400' xml:space='preserve'>Previous PB   00:24.978</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='93.82' text-anchor='end' font-size='23' font-weight='700' xml:space='preserve'>-0.617</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='22' y='125.42' text-anchor='start' font-size='13' font-weight='400' xml:space='preserve'>Seed  123456     /     Attempt  #17</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='538' y='125.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>Session   4 / 17</text></g>
+<g fill='rgb(255,255,255)' opacity='0.14'><rect x='22' y='141' width='516' height='1' rx='0'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='164.08' text-anchor='start' font-size='12' font-weight='700' xml:space='preserve'>6 splits</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='257' y='163.74' text-anchor='end' font-size='11' font-weight='700' xml:space='preserve'>SPLIT</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='339' y='163.74' text-anchor='end' font-size='11' font-weight='700' xml:space='preserve'>SEGMENT</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='538' y='163.74' text-anchor='end' font-size='11' font-weight='700' xml:space='preserve'>FASTER    /    SLOWER       VS PB</text></g>
+<g fill='rgb(255,255,255)' opacity='0.24'><rect x='399' y='196' width='1' height='144' rx='0'/></g>
+<g fill='rgb(255,255,255)' opacity='0.09'><rect x='14' y='172' width='532' height='23' rx='5'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='187.92' text-anchor='start' font-size='13' font-weight='700' xml:space='preserve'>Finish</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='257' y='187.92' text-anchor='end' font-size='13' font-weight='700' xml:space='preserve'>00:24.361</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='339' y='187.92' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>00:05.761</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='187.92' text-anchor='end' font-size='13' font-weight='700' xml:space='preserve'>-0.617</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='212.42' text-anchor='start' font-size='13' font-weight='400' xml:space='preserve'>01    Hammer   *</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='257' y='212.42' text-anchor='end' font-size='13' font-weight='700' xml:space='preserve'>00:02.408</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='339' y='212.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>00:02.408</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='212.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>-0.172</text></g>
+<g fill='rgb(255,255,255)' opacity='0.86'><rect x='387.2' y='205' width='10.8' height='5' rx='0'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='236.42' text-anchor='start' font-size='13' font-weight='400' xml:space='preserve'>02    Padlock code   *</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='257' y='236.42' text-anchor='end' font-size='13' font-weight='700' xml:space='preserve'>00:05.163</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='339' y='236.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>00:02.755</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='236.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>+0.248</text></g>
+<g fill='rgb(255,255,255)' opacity='0.86'><rect x='400' y='229' width='15.5721' height='5' rx='0'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='260.42' text-anchor='start' font-size='13' font-weight='400' xml:space='preserve'>03    Safe key   *</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='257' y='260.42' text-anchor='end' font-size='13' font-weight='700' xml:space='preserve'>00:08.874</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='339' y='260.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>00:03.711</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='260.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>-0.516</text></g>
+<g fill='rgb(255,255,255)' opacity='0.86'><rect x='365.6' y='253' width='32.4' height='5' rx='0'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='284.42' text-anchor='start' font-size='13' font-weight='400' xml:space='preserve'>04    Pliers</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='257' y='284.42' text-anchor='end' font-size='13' font-weight='700' xml:space='preserve'>00:12.029</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='339' y='284.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>00:03.155</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='284.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>+0.496</text></g>
+<g fill='rgb(255,255,255)' opacity='0.86'><rect x='400' y='277' width='31.1442' height='5' rx='0'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='308.42' text-anchor='start' font-size='13' font-weight='400' xml:space='preserve'>05    Padlock key</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='257' y='308.42' text-anchor='end' font-size='13' font-weight='700' xml:space='preserve'>00:15.815</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='339' y='308.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>00:03.786</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='308.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>-0.860</text></g>
+<g fill='rgb(255,255,255)' opacity='0.86'><rect x='344' y='301' width='54' height='5' rx='0'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='332.42' text-anchor='start' font-size='13' font-weight='400' xml:space='preserve'>06    Master key   *</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='257' y='332.42' text-anchor='end' font-size='13' font-weight='700' xml:space='preserve'>00:18.600</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='339' y='332.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>00:02.785</text></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='538' y='332.42' text-anchor='end' font-size='13' font-weight='400' xml:space='preserve'>+0.744</text></g>
+<g fill='rgb(255,255,255)' opacity='0.86'><rect x='400' y='325' width='46.7163' height='5' rx='0'/></g>
+<g fill='rgb(255,255,255)' opacity='0.14'><rect x='22' y='343' width='516' height='1' rx='0'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='22' y='364.08' text-anchor='start' font-size='12' font-weight='700' xml:space='preserve'>*   4 new best segments</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='538' y='364.08' text-anchor='end' font-size='12' font-weight='400' xml:space='preserve'>13.12.2026     11:45</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='22' y='383.74' text-anchor='start' font-size='11' font-weight='400' xml:space='preserve'>Granny, Grandpa, Glitches</text></g>
+<g fill='rgb(195,195,195)' opacity='1.00'><text x='22' y='416.24' text-anchor='start' font-size='11' font-weight='400' xml:space='preserve'>Granny Legacy    /    4.3    Stretch</text></g>
+<g fill='rgb(255,255,255)' opacity='0.13'><rect x='430' y='400' width='108' height='25' rx='5'/></g>
+<g fill='rgb(234,234,234)' opacity='1.00'><text x='484' y='416.24' text-anchor='middle' font-size='11' font-weight='700' xml:space='preserve'>R    Next run</text></g>
+</g></svg>

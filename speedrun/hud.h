@@ -195,32 +195,33 @@ static void set_bool(const void *m, void *obj, int v) { unsigned char b = (unsig
 static void set_color(void *g, float r, float gg, float b, float al) { float c[4] = {r, gg, b, al}; void *a[1] = {c}; inv(m_set_color, g, a); }
 static void set_text(void *t, const char *s) { void *a[1] = {h_str(s)}; inv(m_set_text, t, a); }
 
-// прямоугольник: якорь — правый верхний угол экрана, (x, y) — левый верх элемента от этого угла (y вниз)
-static void place(void *go, float x, float y, float w, float h) {
-    void *rt = tr_of(go);  // после добавления Graphic это RectTransform
-    if (m_anchor_min) set_v2(m_anchor_min, rt, 1, 1);
-    if (m_anchor_max) set_v2(m_anchor_max, rt, 1, 1);
+// (ax, ay) — якорь, (x, y) — смещение левого верхнего угла элемента.
+static void place_at(void *go, float ax, float ay, float x, float y, float w, float h) {
+    void *rt = tr_of(go);
+    if (m_anchor_min) set_v2(m_anchor_min, rt, ax, ay);
+    if (m_anchor_max) set_v2(m_anchor_max, rt, ax, ay);
     if (m_pivot) set_v2(m_pivot, rt, 0, 1);
     set_v2(m_anch_pos, rt, x, -y);
     set_v2(m_size, rt, w, h);
 }
+static void place(void *go,float x,float y,float w,float h){place_at(go,1,1,x,y,w,h);}
 
 #include "skin.h"
-static void *make_image(void *parent, const char *name, float x, float y, float w, float h, float r, float g, float b, float a) {
+static void *anchored_image(void *parent, const char *name, float ax,float ay, float x, float y, float w, float h, float r, float g, float b, float a) {
     void *go = new_go(name);
     last_go = go;
     void *img = add_comp(go, ty_Image);
     set_parent(go, parent);
-    place(go, x, y, w, h);
+    place_at(go,ax,ay,x,y,w,h);
     if (img) { set_color(img, r, g, b, a); if (m_raycast) set_bool(m_raycast, img, 0); }
     return img;
 }
 
-static void *make_text(void *parent, const char *name, float x, float y, float w, float h, int size, int align, int bold, const char *s) {
+static void *anchored_text(void *parent, const char *name, float ax,float ay, float x, float y, float w, float h, int size, int align, int bold, const char *s) {
     void *go = new_go(name);
     void *t = add_comp(go, ty_Text);
     set_parent(go, parent);
-    place(go, x, y, w, h);
+    place_at(go,ax,ay,x,y,w,h);
     if (!t) return 0;
     if (g_font) { void *a[1] = {g_font}; inv(m_set_font, t, a); }
     if (m_font_size) set_int(m_font_size, t, size);
@@ -231,6 +232,13 @@ static void *make_text(void *parent, const char *name, float x, float y, float w
     set_color(t, 0.92f, 0.92f, 0.92f, 1);
     set_text(t, s);
     return t;
+}
+
+static void *make_image(void *parent,const char *name,float x,float y,float w,float h,float r,float g,float b,float a){
+    return anchored_image(parent,name,1,1,x,y,w,h,r,g,b,a);
+}
+static void *make_text(void *parent,const char *name,float x,float y,float w,float h,int size,int align,int bold,const char *s){
+    return anchored_text(parent,name,1,1,x,y,w,h,size,align,bold,s);
 }
 
 static void load_font(void) {
@@ -250,15 +258,6 @@ static void load_font(void) {
 }
 
 // ---------- общие помощники раскладки ----------
-// произвольный якорь: (ax, ay) — точка экрана (0..1), (x, y) — смещение левого верхнего угла элемента, y вниз
-static void place_at(void *go, float ax, float ay, float x, float y, float w, float h) {
-    void *rt = tr_of(go);
-    if (m_anchor_min) set_v2(m_anchor_min, rt, ax, ay);
-    if (m_anchor_max) set_v2(m_anchor_max, rt, ax, ay);
-    if (m_pivot) set_v2(m_pivot, rt, 0, 1);
-    set_v2(m_anch_pos, rt, x, -y);
-    set_v2(m_size, rt, w, h);
-}
 // «клавиша»: рамка 1px + заливка; возвращает заливку, рамку кладёт в *bd
 static void *make_cap(void *parent, float x, float y, float w, float h, void **bd) {
     void *f = make_image(parent,"key",x,y,w,h,.145f,.145f,.145f,.91f);

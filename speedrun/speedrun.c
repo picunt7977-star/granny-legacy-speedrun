@@ -244,7 +244,7 @@ static void hk_update(void *self, const void *mi) {
     // клавиши и мышь для HUD
     int keys = 0, mdx = 0, mdy = 0;
     if (f && hud_alive && inp_mode) {
-        for (int i = 0; i < NKEYS; i++) if (show_vk[i]==k_skip ? ds : (GetAsyncKeyState(show_vk[i]) & 0x8000)) keys |= 1 << i;
+        for (int i = 0; i < NKEYS; i++) if (key_bg[i] && (show_vk[i]==k_skip ? ds : show_vk[i]==k_restart ? dr : (GetAsyncKeyState(show_vk[i]) & 0x8000))) keys |= 1 << i;
         if (dot_rt && m_get_axis && s_mouse_x && s_mouse_y) {
             void *ax[1] = {s_mouse_x}, *ay[1] = {s_mouse_y};
             void *rx = inv(m_get_axis, 0, ax), *ry = inv(m_get_axis, 0, ay);
