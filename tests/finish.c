@@ -48,9 +48,15 @@ static float ease_out(u64 t,u32 duration){return t>=duration?1:(float)t/duration
 static void set_v2(void *m,Node *n,float x,float y){
     if(m==m_size){n->w=x;n->h=y;}else{n->x=x;n->y=-y;}
 }
+static int pref_get(const char *k,int d){
+    if(streq(k,"GameSeed"))return -123456;
+    if(streq(k,"Holiday"))return 2;
+    return streq(k,"Granny") || streq(k,"GrannyWP") || streq(k,"GlitchesAndShit") || streq(k,"MoreTraps");
+}
+#include "../speedrun/runsettings.h"
 #include "../speedrun/finish.h"
 static void draw(void){
-    printf("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 520' width='1280' height='1040'><rect width='640' height='520' fill='#242426'/><g transform='translate(40 39)' font-family='Liberation Sans,Arial,sans-serif'>\n");
+    printf("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 594' width='1280' height='1188'><rect width='640' height='594' fill='#242426'/><g transform='translate(40 39)' font-family='Liberation Sans,Arial,sans-serif'>\n");
     for(int i=0;i<used;i++){
         Node n=nodes[i];if(!i)n.x=n.y=0;
         int c=n.grey*255;
@@ -73,8 +79,21 @@ int main(void){
         finish_compare(0,ms);
         assert(fin.gold[count]==0);
         if(count>2)assert(fin.gold[2]);
-        finish_card(ms,pb,0,0,0,0,123456,0,1,"Granny, Grandpa, Glitches",&st);
-        assert(fin.pages>=1 && fin.pages<=4 && nodes[0].h<=460);
+        capture_run_settings();
+        assert(run_settings.seed==-123456 && run_settings.flags[RUN_GLITCHES]==1);
+        int *flags=run_settings.flags;
+        if(scenario==0 || scenario==2)for(int j=0;j<RUN_FLAGS;j++)flags[j]=scenario==2;
+        finish_card(ms,pb,0,0,flags[RUN_EXTRAS],0,run_settings.seed,scenario==3,flags,&st);
+        int seen=0;
+        for(int i=0;i<used;i++)for(int j=0;j<RUN_FLAGS;j++){
+            if(!strcmp(nodes[i].text,MODS[j].label)){
+                assert(!strcmp(nodes[i+1].text,flags[j]==2?"#2":flags[j]?"ON":"OFF"));
+                assert(nodes[i].y<((Node*)fin.page_label)->y);
+                seen|=1<<j;
+            }
+        }
+        assert(seen==(1<<RUN_FLAGS)-1);
+        assert(fin.pages>=1 && fin.pages<=4 && nodes[0].h<=515 && nodes[0].y+360>170 && nodes[0].y+nodes[0].h+370<720);
         for(int i=1;i<used;i++)assert(nodes[i].y>=0 && nodes[i].y+nodes[i].h<=nodes[0].h);
         if(count==6 && scenario==1)draw();
         int initial=used;

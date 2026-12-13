@@ -497,12 +497,7 @@ static void fmt_delta(char *b, int d) {
 
 static const char *DIFF[] = {"Easy", "Normal", "Hard", "Extreme", "Impossible", "Hollow"};  // PlayerPrefs Diff 0..5
 static const char *ENDING[] = {"Door", "Car", "Sewer", "Robot"};
-static const struct { const char *key, *label; } MODS[] = {
-    {"Granny", "Granny"}, {"Grandpa", "Grandpa"}, {"SlendrinaEnemy", "Slendrina"}, {"Arachno", "Arachno"},
-    {"Chase", "Chase"}, {"Dark", "Dark"}, {"MoreTraps", "Extra traps"}, {"PoisonTrap", "Poison traps"},
-    {"Limping", "Limping"}, {"Holiday", "Holiday"}, {"GrannyWP", "Granny weapon"}, {"LightsHouse", "Lights"},
-    {"LavaFrance", "Lava"}, {"GlitchesAndShit", "Glitches"},
-};
+#include "runsettings.h"
 static const char *diff_name(int d) { return cm_mode == 1 ? "Abyss" : cm_mode == 2 ? "BlindFury" : d >= 0 && d < 6 ? DIFF[d] : "?"; }
 
 #include "pace.h"
@@ -536,8 +531,8 @@ static void run_complete(int ending) {
     int g = game_ms();
     u64 ms = g >= 0 ? (u64)g : t_end - t_start;  // точное время — с таймера игры
     run_final_ms = (int)ms;
-    int ver = pref_get("CURVERSION", 8), ext = pref_get("Extras", 0), diff = pref_get("Diff", 0);
-    int seed = pref_get("GameSeed", 0), rnd = pref_get("RandomSeed", 0), glitches = pref_get("GlitchesAndShit", 0);
+    int ver=run_settings.ver,ext=run_settings.flags[RUN_EXTRAS],diff=run_settings.diff;
+    int seed=run_settings.seed,rnd=run_settings.random,glitches=run_settings.flags[RUN_GLITCHES];
     char t[32], mods[256];
     fmt_time(t, ms);
 
@@ -552,8 +547,8 @@ static void run_complete(int ending) {
     if (new_pb) { char v[16]; wsprintfA(v, "%u", (u32)ms); WritePrivateProfileStringA("pb", cat, v, g_pb); }
 
     mods[0] = 0;
-    for (int i = 0; i < (int)(sizeof MODS / sizeof MODS[0]); i++)
-        if (pref_get(MODS[i].key, 0) > 0) { if (mods[0]) scat(mods, ", "); scat(mods, MODS[i].label); }
+    for (int i = 0; i < RUN_EXTRAS; i++)
+        if (run_settings.flags[i] > 0) { if (mods[0]) scat(mods, ", "); scat(mods, MODS[i].label); }
     if (!mods[0]) scat(mods, "none");
     SYSTIME st; GetLocalTime(&st);
 
@@ -579,7 +574,7 @@ static void run_complete(int ending) {
 
     if (!hud_alive || !hud_root || !cfg("finish", "screen", 1)) return;
 
-    finish_card((int)ms,old_pb,ending,ver,ext,diff,seed,rnd,glitches,mods,&st);
+    finish_card((int)ms,old_pb,ending,ver,ext,diff,seed,rnd,run_settings.flags,&st);
 
 }
 

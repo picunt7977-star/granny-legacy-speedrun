@@ -147,10 +147,12 @@ static void stop_skip(void) {
     if (skipping) { skipping = 0; if (set_ts && get_ts && get_ts() > 1.0f) set_ts(1.0f); }
 }
 
+static void capture_run_settings(void);
 static void stats_begin(void);
 static void timer_start(void) {
     if (t_state != 0) return;
     t_state = 1; t_start = GetTickCount64(); logs("timer start");
+    capture_run_settings();
     pace_started++;
     stats_begin();
 }

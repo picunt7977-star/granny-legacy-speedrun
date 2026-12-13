@@ -1,5 +1,6 @@
 // Fixed pool of six rows. All comparisons refer to the records before this finish.
 #define FIN_ROWS 6
+#define FIN_SETUP 106
 static struct {
     void *root,*rt,*group,*page_label;
     void *name[FIN_ROWS],*time[FIN_ROWS],*part[FIN_ROWS],*delta[FIN_ROWS],*bar[FIN_ROWS];
@@ -25,6 +26,18 @@ static void *fin_text(int x,int y,int w,int h,int size,int align,int bold,const 
 static void fin_line(int y){
     img_at(fin.root,0,1,22,y,516,1,1,1,1,.14f);
 }
+static void finish_settings(const int *flags){
+    static const int order[RUN_FLAGS]={0,10,1,2,3, RUN_GLITCHES,RUN_EXTRAS,4,8,9, 5,11,6,7,12};
+    for(int i=0;i<RUN_FLAGS;i++){
+        int id=order[i],v=flags[id],x=22+178*(i/5),y=141+19*(i%5);
+        char value[24];
+        if(v>1)wsprintfA(value,"#%d",v);
+        fin_text(x,y,116,19,12,3,0,MODS[id].label,1);
+        fin_text(x+116,y,44,19,11,5,1,v>1?value:v==1?"ON":v==0?"OFF":"--",v==0);
+    }
+    for(int i=0;i<2;i++)img_at(fin.root,0,1,191+178*i,145,1,86,1,1,1,.12f);
+    fin_line(135+FIN_SETUP);
+}
 static void finish_page(void){
     char label[96],v[32];
     int rows=nspl>FIN_ROWS?FIN_ROWS:nspl;
@@ -46,11 +59,11 @@ static void finish_page(void){
         float len=54.f*(d<0?-d:d)/fin.scale;
         if(d && len<2)len=2;
         set_v2(m_size,fin.bar[r],len,5);
-        set_v2(m_anch_pos,fin.bar[r],d<0?398-len:400,-(205+24*r));
+        set_v2(m_anch_pos,fin.bar[r],d<0?398-len:400,-(FIN_SETUP+205+24*r));
     }
 }
 static void finish_card(int ms,int old_pb,int ending,int ver,int ext,int diff,int seed,int rnd,
-                        int glitches,const char *mods,const SYSTIME *st){
+                        const int *flags,const SYSTIME *st){
     int rows=nspl>FIN_ROWS?FIN_ROWS:nspl;
     fin.page=0;fin.pages=nspl?(nspl+FIN_ROWS-1)/FIN_ROWS:1;
     fin.graph=cfg("finish","graph",1) && old_pb && nspl;
@@ -64,11 +77,9 @@ static void finish_card(int ms,int old_pb,int ending,int ver,int ext,int diff,in
             if(a>fin.scale)fin.scale=a;
         }
     }
-    int foot=199+24*rows;
-    int count=0;while(mods[count])count++;
-    int extra=count>74?18:0;
-    int height=foot+98+extra;
-    fin.top=-height*.5f+48;
+    int foot=FIN_SETUP+199+24*rows;
+    int height=foot+66;
+    fin.top=-height*.5f+78;
     void *bg=img_at(hud_root,.5f,.5f,-280,fin.top,560,height,.026f,.026f,.026f,.94f);
     if(!bg)return;
     fin.root=last_go;fin.rt=tr_of(fin.root);round_img(bg,0);
@@ -89,28 +100,29 @@ static void finish_card(int ms,int old_pb,int ending,int ver,int ext,int diff,in
     }else{wsprintfA(b,"Personal best");fmt_time(d,ms);}
     fin_text(334,52,204,18,12,5,0,b,1);
     fin_text(334,71,204,30,23,5,1,d,0);
-    wsprintfA(b,"Seed  %d%s     /     Attempt  #%d",seed,rnd?" (random)":"",attempts);
+    wsprintfA(b,"Seed  %d%s     /     Attempt  #%d",seed,rnd?" (random)":" (fixed)",attempts);
     fin_text(22,111,345,20,13,3,0,b,1);
     wsprintfA(b,"Session   %d / %d",pace_finished,pace_started);
     fin_text(371,111,167,20,13,5,0,b,1);
-    fin_line(141);
-    fin.page_label=fin_text(22,150,155,20,12,3,1,"",0);
-    fin_text(177,150,80,20,11,5,1,"SPLIT",1);
-    fin_text(259,150,80,20,11,5,1,"SEGMENT",1);
+    fin_line(135);
+    finish_settings(flags);
+    fin.page_label=fin_text(22,FIN_SETUP+150,155,20,12,3,1,"",0);
+    fin_text(177,FIN_SETUP+150,80,20,11,5,1,"SPLIT",1);
+    fin_text(259,FIN_SETUP+150,80,20,11,5,1,"SEGMENT",1);
     if(fin.graph){
-        fin_text(350,150,188,20,11,5,1,"FASTER    /    SLOWER       VS PB",1);
-        img_at(fin.root,0,1,399,196,1,rows*24,1,1,1,.24f);
+        fin_text(350,FIN_SETUP+150,188,20,11,5,1,"FASTER    /    SLOWER       VS PB",1);
+        img_at(fin.root,0,1,399,FIN_SETUP+196,1,rows*24,1,1,1,.24f);
     }
     int tail=ms-(nspl?(int)spl[nspl-1].ms:0);
     wsprintfA(b,"Finish%s",fin.gold[nspl]?"   *":"");
-    round_img(img_at(fin.root,0,1,14,172,532,23,1,1,1,.09f),1);
-    fin_text(22,172,145,23,13,3,1,b,0);
-    fmt_time(t,ms);fin_text(177,172,80,23,13,5,1,t,0);
+    round_img(img_at(fin.root,0,1,14,FIN_SETUP+172,532,23,1,1,1,.09f),1);
+    fin_text(22,FIN_SETUP+172,145,23,13,3,1,b,0);
+    fmt_time(t,ms);fin_text(177,FIN_SETUP+172,80,23,13,5,1,t,0);
     if(tail>=0)fmt_time(t,tail);
-    fin_text(259,172,80,23,13,5,0,tail>=0?t:"--",0);
-    if(fin.graph)fin_text(450,172,88,23,13,5,1,d,0);
+    fin_text(259,FIN_SETUP+172,80,23,13,5,0,tail>=0?t:"--",0);
+    if(fin.graph)fin_text(450,FIN_SETUP+172,88,23,13,5,1,d,0);
     for(int r=0;r<rows;r++){
-        int y=196+24*r;
+        int y=FIN_SETUP+196+24*r;
         fin.name[r]=fin_text(22,y,153,24,13,3,0,"",0);
         fin.time[r]=fin_text(177,y,80,24,13,5,1,"",0);
         fin.part[r]=fin_text(259,y,80,24,13,5,0,"",1);
@@ -123,22 +135,15 @@ static void finish_card(int ms,int old_pb,int ending,int ver,int ext,int diff,in
     finish_page();
     fin_line(foot);
     if(golds)wsprintfA(b,"*   %d new best segment%s",golds,golds==1?"":"s");
-    else wsprintfA(b,"Glitches %s    /    Extras %s",glitches?"on":"off",ext?"on":"off");
+    else wsprintfA(b,"%d items collected",nspl);
     fin_text(22,foot+7,280,20,12,3,1,b,0);
     wsprintfA(b,"%02u.%02u.%u     %02u:%02u",st->d,st->mo,st->y,st->h,st->mi);
     fin_text(302,foot+7,236,20,12,5,0,b,1);
-    int cut=count;
-    if(extra){cut=74;while(cut>0 && mods[cut-1]!=' ')cut--;if(!cut)cut=74;}
-    for(int i=0;i<cut;i++)b[i]=mods[i];
-    b[cut]=0;
-    fin_text(22,foot+28,516,18,11,3,0,b,1);
-    if(extra)fin_text(22,foot+46,516,18,11,3,0,mods+cut,1);
-    foot+=extra;
-    wsprintfA(b,"Granny Legacy    /    4.3%s%s%s",stretch_aspect>0?"    Stretch":"",
+    wsprintfA(b,"Granny Legacy    /    4.4%s%s%s",stretch_aspect>0?"    Stretch":"",
         cfg("boost","enabled",0)?"    Boost":"",cfg("bright","exposure",0)||cfg("bright","gamma",0)?"    Bright":"");
-    fin_text(22,foot+57,395,25,11,3,0,b,1);
-    round_img(img_at(fin.root,0,1,430,foot+57,108,25,1,1,1,.13f),1);
-    fin_text(430,foot+57,108,25,11,4,1,"R    Next run",0);
+    fin_text(22,foot+30,395,25,11,3,0,b,1);
+    round_img(img_at(fin.root,0,1,430,foot+30,108,25,1,1,1,.13f),1);
+    fin_text(430,foot+30,108,25,11,4,1,"R    Next run",0);
     fin.entered=GetTickCount64();fin.next=0;
     fin.held=GetAsyncKeyState(0x71)&0x8000;
     fade_group(fin.group,.55f);
